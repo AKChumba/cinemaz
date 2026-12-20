@@ -45,8 +45,7 @@
       ],
       "attributes": {
         "post.logout.redirect.uris": "http://localhost:8000/*##http://127.0.0.1:8000/*"
-      },
-      "serviceAccountsEnabled": true
+      }
     },
     {
       "clientId": "cinemaz-mobile",
@@ -156,17 +155,6 @@
       "realmRoles": [
         "customer"
       ]
-    },
-    {
-      "username": "service-account-cinemaz-web",
-      "enabled": true,
-      "serviceAccountClientId": "cinemaz-web",
-      "clientRoles": {
-        "realm-management": [
-          "manage-users",
-          "view-users"
-        ]
-      }
     }
   ],
   "loginTheme": "cinemaz",

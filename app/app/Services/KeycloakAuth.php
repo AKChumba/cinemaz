@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 /** Server-side Keycloak calls for the mobile app's native sign-in / sign-up forms. The client secret never leaves the server. */
@@ -63,7 +62,11 @@ class KeycloakAuth
     /** Creates a customer account (the realm's default role is assigned by Keycloak). */
     public function register(string $name, string $email, string $password): void
     {
-        $sa = $this->token(['grant_type' => 'client_credentials']);
+        $sa = Http::asForm()->timeout(15)->post(rtrim(config('services.keycloak.base_url'), '/').'/realms/master/protocol/openid-connect/token', [
+            'grant_type' => 'client_credentials',
+            'client_id' => config('services.keycloak.admin_client_id'),
+            'client_secret' => config('services.keycloak.admin_client_secret'),
+        ]);
         if ($sa->failed()) {
             throw new AuthFailure('Sign-up is temporarily unavailable. Please try again later.');
         }

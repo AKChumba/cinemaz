@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
     config(['services.keycloak.base_url' => 'http://kc.test', 'services.keycloak.realms' => 'cinemaz',
-        'services.keycloak.client_id' => 'cinemaz-web', 'services.keycloak.client_secret' => 's3cret']);
+        'services.keycloak.client_id' => 'cinemaz-web', 'services.keycloak.client_secret' => 's3cret', 'services.keycloak.admin_client_id' => 'reg', 'services.keycloak.admin_client_secret' => 'regs']);
 });
 
 $tokens = ['access_token' => 'AT', 'refresh_token' => 'RT', 'expires_in' => 300];
