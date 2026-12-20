@@ -5,7 +5,7 @@ import { api } from '../api';
 import { useLocations } from '../locations';
 import { c } from '../theme';
 import { HomeFeed } from '../types';
-import { Button, Cert, ErrorBox, Eyebrow, Poster, Wordmark } from '../ui';
+import { Button, Cert, ErrorBox, Eyebrow, Poster } from '../ui';
 import { mins } from '../util';
 
 export default function Home() {
@@ -26,10 +26,10 @@ export default function Home() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <View style={st.bar}>
-        <Wordmark />
-        {loc.all.length > 1 && <Pressable onPress={() => setPicker(true)} style={st.chip} accessibilityRole="button"><Text style={st.chipText}>📍 {loc.label}</Text></Pressable>}
-      </View>
+      {loc.all.length > 1 && <View style={st.bar}>
+        <Text style={{ color: c.muted, fontSize: 12 }}>Showing</Text>
+        <Pressable onPress={() => setPicker(true)} style={st.chip} accessibilityRole="button"><Text style={st.chipText}>📍 {loc.label}</Text></Pressable>
+      </View>}
       <FlatList
         data={feed?.now_showing ?? []}
         keyExtractor={(m) => String(m.id)}
@@ -91,7 +91,7 @@ function LocationSheet({ visible, onClose }: { visible: boolean; onClose: () => 
 }
 
 const st = StyleSheet.create({
-  bar: { paddingTop: 52, paddingBottom: 12, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.bg },
+  bar: { paddingTop: 10, paddingBottom: 10, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.bg },
   chip: { borderWidth: 1, borderColor: c.line, paddingHorizontal: 10, paddingVertical: 7 },
   chipText: { color: c.text, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
   title: { color: '#fff', fontSize: 15, fontWeight: '800', marginTop: 8 },

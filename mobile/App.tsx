@@ -6,6 +6,10 @@ import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/auth';
 import { LocationsProvider } from './src/locations';
+import { HeaderActions } from './src/Menu';
+import { Wordmark } from './src/ui';
+import Cinemas from './src/screens/Cinemas';
+import ComingSoon from './src/screens/ComingSoon';
 import Auth from './src/screens/Auth';
 import Account from './src/screens/Account';
 import Booking from './src/screens/Booking';
@@ -24,7 +28,7 @@ const icon = (glyph: string) => ({ color }: { color: string }) => <Text style={{
 
 function Tabs() {
   return (
-    <Tab.Navigator screenOptions={{ headerShown: false, tabBarActiveTintColor: '#fff', tabBarInactiveTintColor: c.dim, tabBarStyle: { backgroundColor: c.bg, borderTopColor: c.line },
+    <Tab.Navigator screenOptions={{ headerShown: true, headerStyle: { backgroundColor: c.bg, borderBottomColor: c.line, borderBottomWidth: 1 }, headerShadowVisible: false, headerTitle: () => <Wordmark />, headerTitleAlign: 'left', headerRight: () => <HeaderActions />, tabBarActiveTintColor: '#fff', tabBarInactiveTintColor: c.dim, tabBarStyle: { backgroundColor: c.bg, borderTopColor: c.line },
       tabBarLabelStyle: { fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 } }}>
       <Tab.Screen name="Films" component={Home} options={{ tabBarIcon: icon('▤') }} />
       <Tab.Screen name="Tickets" component={Tickets} options={{ tabBarIcon: icon('🎟') }} />
@@ -40,13 +44,15 @@ export default function App() {
         <LocationsProvider>
           <NavigationContainer theme={theme}>
             <StatusBar style="light" />
-            <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: c.bg }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: '800' }, contentStyle: { backgroundColor: c.bg } }}>
+            <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: c.bg }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: '800' }, headerRight: () => <HeaderActions />, contentStyle: { backgroundColor: c.bg } }}>
               <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
               <Stack.Screen name="Movie" component={Movie} options={({ route }: any) => ({ title: route.params?.title ?? '' })} />
               <Stack.Screen name="Seats" component={Seats} options={{ title: 'Choose seats' }} />
               <Stack.Screen name="Checkout" component={Checkout} options={{ title: 'Pay with M-Pesa' }} />
               <Stack.Screen name="Booking" component={Booking} options={{ title: 'Your tickets', headerBackVisible: false }} />
-              <Stack.Screen name="Auth" component={Auth} options={{ title: 'Account', presentation: 'modal' }} />
+              <Stack.Screen name="ComingSoon" component={ComingSoon} options={{ title: 'Coming soon' }} />
+              <Stack.Screen name="Cinemas" component={Cinemas} options={{ title: 'Cinemas' }} />
+              <Stack.Screen name="Auth" component={Auth} options={{ title: 'Account', presentation: 'modal', headerRight: () => null }} />
             </Stack.Navigator>
           </NavigationContainer>
         </LocationsProvider>
