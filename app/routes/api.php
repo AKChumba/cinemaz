@@ -15,6 +15,14 @@ Route::prefix('v1')->group(function () {
     Route::get('/home', [Api\V1\CatalogController::class, 'home']);
     Route::get('/movies/{movie:slug}', [Api\V1\CatalogController::class, 'movie']);
 
+    // Native sign-in / sign-up: proxied to Keycloak so the app never opens a browser.
+    Route::middleware('throttle:10,1')->prefix('auth')->group(function () {
+        Route::post('/login', [Api\V1\AuthController::class, 'login']);
+        Route::post('/register', [Api\V1\AuthController::class, 'register']);
+        Route::post('/refresh', [Api\V1\AuthController::class, 'refresh']);
+        Route::post('/logout', [Api\V1\AuthController::class, 'logout']);
+    });
+
     Route::middleware(['kc.jwt', 'throttle:60,1'])->group(function () {
         Route::get('/me', fn (\Illuminate\Http\Request $r) => $r->user()->only('id', 'name', 'email', 'role'));
         Route::get('/showtimes/{showtime}/seats', [Api\V1\BookingController::class, 'seats']);

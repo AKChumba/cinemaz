@@ -10,7 +10,7 @@ import { kes, when } from '../util';
 
 export default function Tickets() {
   const nav = useNavigation<any>();
-  const { user, signIn, busy: signing } = useAuth();
+  const { user } = useAuth();
   const [rows, setRows] = useState<BookingRow[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -21,7 +21,7 @@ export default function Tickets() {
   }, [user]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  if (!user) return <Centered><Wordmark size={28} /><Text style={{ color: c.muted, textAlign: 'center', marginVertical: 18 }}>Sign in to see your tickets.</Text><Button title="Sign in" onPress={signIn} busy={signing} /></Centered>;
+  if (!user) return <Centered><Wordmark size={28} /><Text style={{ color: c.muted, textAlign: 'center', marginVertical: 18 }}>Sign in to see your tickets.</Text><Button title="Sign in" onPress={() => nav.navigate('Auth')} /></Centered>;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>

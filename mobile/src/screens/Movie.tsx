@@ -1,6 +1,7 @@
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Trailer } from '../Trailer';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useLocations } from '../locations';
@@ -17,6 +18,7 @@ export default function MovieScreen() {
   const [data, setData] = useState<{ movie: Movie; days: Day[] } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [day, setDay] = useState(0);
+  const [trailer, setTrailer] = useState(false);
   const [pending, setPending] = useState<number | null>(null);   // time tapped before signing in
   useEffect(() => { if (pending && auth.user) { nav.navigate('Seats', { showtimeId: pending }); setPending(null); } }, [pending, auth.user, nav]);
 
@@ -38,12 +40,13 @@ export default function MovieScreen() {
   const backdrop = img(m.backdrop_url, 'w780');
 
   const book = (showtimeId: number) => {
-    if (!auth.user) { setPending(showtimeId); auth.signIn(); return; }
+    if (!auth.user) { setPending(showtimeId); nav.navigate('Auth'); return; }
     nav.navigate('Seats', { showtimeId });
   };
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ paddingBottom: 40 }}>
+      <Trailer url={trailer ? m.trailer_url : null} onClose={() => setTrailer(false)} />
       {backdrop ? <Image source={{ uri: backdrop }} style={{ height: 210, width: '100%' }} resizeMode="cover" /> : <View style={{ height: 120, backgroundColor: c.surface }} />}
       <View style={{ flexDirection: 'row', gap: 14, paddingHorizontal: 16, marginTop: -60 }}>
         <Poster url={m.poster_url} title={m.title} size="w342" style={{ width: 110, aspectRatio: 2 / 3, borderWidth: 1, borderColor: c.line }} />
@@ -58,7 +61,7 @@ export default function MovieScreen() {
           {m.genre ? <Text style={st.meta}>{m.genre}</Text> : null}{m.score ? <Text style={[st.meta, { color: '#fff', fontWeight: '800' }]}>★ {m.score.toFixed(1)}</Text> : null}
         </View>
         {m.tagline ? <Text style={{ color: c.muted, fontStyle: 'italic', marginTop: 10 }}>{m.tagline}</Text> : null}
-        {m.trailer_url ? <Button title="▶  Watch trailer" variant="ghost" onPress={() => Linking.openURL(m.trailer_url!)} style={{ marginTop: 14 }} /> : null}
+        {m.trailer_url ? <Button title="▶  Watch trailer" variant="ghost" onPress={() => setTrailer(true)} style={{ marginTop: 14 }} /> : null}
 
         <Text style={st.h2}>Showtimes</Text>
         {data.days.length === 0 ? <Text style={{ color: c.muted }}>{m.status === 'coming_soon' ? 'Showtimes will appear here once scheduled.' : 'No upcoming showtimes at the selected locations.'}</Text> : (

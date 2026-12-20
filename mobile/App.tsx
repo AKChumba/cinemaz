@@ -6,6 +6,7 @@ import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/auth';
 import { LocationsProvider } from './src/locations';
+import Auth from './src/screens/Auth';
 import Account from './src/screens/Account';
 import Booking from './src/screens/Booking';
 import Checkout from './src/screens/Checkout';
@@ -45,6 +46,7 @@ export default function App() {
               <Stack.Screen name="Seats" component={Seats} options={{ title: 'Choose seats' }} />
               <Stack.Screen name="Checkout" component={Checkout} options={{ title: 'Pay with M-Pesa' }} />
               <Stack.Screen name="Booking" component={Booking} options={{ title: 'Your tickets', headerBackVisible: false }} />
+              <Stack.Screen name="Auth" component={Auth} options={{ title: 'Account', presentation: 'modal' }} />
             </Stack.Navigator>
           </NavigationContainer>
         </LocationsProvider>
