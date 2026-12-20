@@ -1,0 +1,120 @@
+/* Rupas Cinemaz sign-in / sign-up. Matches the website: flat near-black surfaces, one red accent,
+   square corners, Archivo headings. Background is an original auditorium illustration (img/auditorium.svg). */
+
+@font-face { font-family: 'Archivo'; src: url('../fonts/archivo-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('../fonts/archivo-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fonts/inter-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --rc-ink: #0a0a0b; --rc-surface: #111113; --rc-field: #18181b; --rc-line: #2f2f35;
+  --rc-text: #f4f4f5; --rc-muted: #9a9aa2; --rc-accent: #e5242f; --rc-accent-hover: #f2545e;
+
+  --pf-v5-global--FontFamily--text: 'Inter', system-ui, sans-serif;
+  --pf-v5-global--FontFamily--heading: 'Archivo', 'Inter', sans-serif;
+  --pf-v5-global--primary-color--100: var(--rc-accent);
+  --pf-v5-global--primary-color--200: var(--rc-accent-hover);
+  --pf-v5-global--link--Color: #fff;
+  --pf-v5-global--link--Color--hover: var(--rc-accent-hover);
+  --pf-v5-global--BorderColor--100: var(--rc-line);
+  --pf-v5-global--danger-color--100: #ff7a82;
+}
+html, body, .pf-v5-c-login, .pf-v5-c-form-control, .pf-v5-c-button, .pf-v5-c-title, input { font-family: 'Inter', system-ui, sans-serif; }
+
+/* ---- backdrop: cinema auditorium, scene on the right, dark space on the left for the card ---- */
+html.login-pf, .login-pf body, .pf-v5-c-login {
+  background: #070708 url('../img/auditorium.svg') 62% center / cover no-repeat !important;
+  background-attachment: fixed !important;
+}
+.pf-v5-c-login::before { display: none !important; }
+
+.pf-v5-c-login { display: flex !important; justify-content: flex-start !important; align-items: center; }
+.pf-v5-c-login__container { margin: 0 auto 0 clamp(1rem, 6vw, 7rem) !important; width: min(27rem, 100%); max-width: 27rem; display: block; padding: 2rem 0; }
+@media (max-width: 767px) { .pf-v5-c-login__container { margin: 0 auto !important; } }
+
+/* ---- wordmark above the card (from the realm display name) ---- */
+#kc-header-wrapper, .pf-v5-c-login__container > header { padding: 0 0 1.25rem; }
+#kc-header-wrapper {
+  font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 1.9rem; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff !important; line-height: 1;
+}
+#kc-header-wrapper .rc-c { font-size: .55rem; font-weight: 800; letter-spacing: .32em; color: #f2545e; margin-left: .6rem; vertical-align: baseline; }
+
+/* ---- the card: flat, square, hairline border ---- */
+.pf-v5-c-login__main {
+  background: var(--rc-ink) !important; border: 1px solid var(--rc-line) !important; border-radius: 2px !important;
+  box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible;
+}
+.pf-v5-c-login__main-header { border: 0 !important; padding-bottom: 0; }
+.pf-v5-c-login__main-body { border: 0 !important; }
+.pf-v5-c-title, .pf-v5-c-login__main-header h1 {
+  font-family: 'Archivo', sans-serif !important; font-weight: 900 !important; text-transform: uppercase; letter-spacing: -.005em;
+  font-size: 1.45rem !important; color: #fff !important;
+}
+.pf-v5-c-login__main-header-desc, .pf-v5-c-form__helper-text, .pf-v5-c-helper-text { color: var(--rc-muted); }
+
+/* ---- form controls ---- */
+.pf-v5-c-form__label-text, .pf-v5-c-form__label { color: var(--rc-muted); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--BackgroundColor: var(--rc-field); --pf-v5-c-form-control--Color: var(--rc-text);
+  --pf-v5-c-form-control--BorderColor: var(--rc-line); --pf-v5-c-form-control--BorderRadius: 2px;
+  border-radius: 2px !important; color: var(--rc-text);
+}
+.pf-v5-c-form-control input, .pf-v5-c-form-control select, .pf-v5-c-form-control textarea { color: var(--rc-text) !important; background: transparent !important; }
+.pf-v5-c-form-control::before { border-color: var(--rc-line) !important; border-radius: 2px !important; }
+.pf-v5-c-form-control::after { border-bottom-color: var(--rc-accent) !important; }
+.pf-v5-c-form-control:focus-within::before { border-color: #fff !important; }
+input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px var(--rc-field) inset !important; -webkit-text-fill-color: var(--rc-text) !important; }
+.pf-v5-c-check__label, .pf-v5-c-form__group-label, label { color: #d4d4d8; }
+
+.pf-v5-c-button { border-radius: 2px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+.pf-v5-c-button.pf-m-primary { background: var(--rc-accent) !important; color: #fff !important; padding-block: .85rem; }
+.pf-v5-c-button.pf-m-primary:hover, .pf-v5-c-button.pf-m-primary:focus { background: var(--rc-accent-hover) !important; }
+.pf-v5-c-button.pf-m-secondary, .pf-v5-c-button.pf-m-control { color: #fff; border-color: #71717a; background: transparent; }
+.pf-v5-c-button.pf-m-secondary::after { border-color: #71717a !important; border-radius: 2px !important; }
+.pf-v5-c-button.pf-m-secondary:hover::after { border-color: #fff !important; }
+
+a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #52525b; }
+a:hover { color: var(--rc-accent-hover); text-decoration-color: var(--rc-accent-hover); }
+
+/* ---- footer band ("New user? Register") ---- */
+.pf-v5-c-login__main-footer-band { background: var(--rc-surface) !important; border-top: 1px solid var(--rc-line); color: var(--rc-muted); }
+.pf-v5-c-login__main-footer { border: 0; }
+
+/* ---- alerts ---- */
+.pf-v5-c-alert { border-radius: 2px; background: #1b0f10; border: 1px solid #6d1a20; --pf-v5-c-alert--BorderTopColor: var(--rc-accent); color: #fecaca; }
+.pf-v5-c-alert.pf-m-success { background: #0d1a14; border-color: #14532d; color: #bbf7d0; }
+.pf-v5-c-alert__title { color: inherit; }
+.pf-m-error, .pf-v5-c-form__helper-text.pf-m-error { color: #ff7a82; }
+
+/* ---- small print under the card ---- */
+.pf-v5-c-login__container::after {
+  content: 'Reserved seating · M-Pesa · QR tickets  |  Rupas Cinemaz, Eldoret';
+  grid-column: 1 / -1; margin-top: 1.25rem; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #71717a;
+}
+
+.pf-v5-c-login__main-footer-band { overflow: visible; padding: 1rem 1.5rem; margin-top: 0; }
+.pf-v5-c-login__main-footer-band-item { color: var(--rc-muted); }
+.subtitle, #kc-content-wrapper .subtitle, .required { color: var(--rc-muted) !important; }
+.pf-v5-c-login__container::after { display: block; margin-top: 1.25rem; }
+#kc-header, #kc-header-wrapper, .pf-v5-c-login__container > header { text-align: left !important; }
+.pf-v5-c-login__main-footer-band { height: auto !important; max-height: none !important; display: block; text-align: center; }
+.pf-v5-c-login__main-footer-band-item { margin: 0; padding: 0; }
+.pf-v5-c-login__main-footer { padding-bottom: 0; }
+.pf-v5-c-login__main-footer-band { padding-bottom: 1.4rem !important; min-height: 4.2rem; }
+.pf-v5-c-login__main-footer-band-item { line-height: 1.6; }
+@media (max-width: 767px) {
+  html.login-pf, .login-pf body, .pf-v5-c-login { background-image: linear-gradient(rgba(7,7,8,.78), rgba(7,7,8,.78)), url('../img/auditorium.svg') !important; background-position: 70% center !important; }
+}
+
+/* frozen header: wordmark stays pinned while long forms (register) scroll beneath it */
+.pf-v5-c-login__container { padding-top: 0 !important; }
+.pf-v5-c-login__container > header, #kc-header {
+  position: sticky; top: 0; z-index: 20; margin: 0 0 1rem; padding: 1.4rem 0 1rem;
+  background: #070708; border-bottom: 1px solid var(--rc-line);
+}
+#kc-header-wrapper { padding: 0 !important; }
+.pf-v5-c-login__container > header, #kc-header { height: auto !important; min-height: 0 !important; padding: 1rem 0 .8rem; margin-bottom: .75rem; }
+#kc-header-wrapper { line-height: 1 !important; }

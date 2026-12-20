@@ -1,0 +1,17 @@
+{
+  "name": "Rupas Cinemaz",
+  "short_name": "Rupas",
+  "description": "Book movie tickets at Rupas Cinemaz, Eldoret.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07070a",
+  "theme_color": "#07070a",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My tickets", "url": "/my-bookings" }
+  ]
+}

@@ -1,0 +1,16 @@
+# Local dev services for Rupas Cinemaz (MariaDB + Redis). Not for production use as-is.
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: rupas_cinemaz
+      MARIADB_USER: rupas
+      MARIADB_PASSWORD: rupas_dev
+      MARIADB_ROOT_PASSWORD: root_dev
+    ports: ["3307:3306"]
+    volumes: [dbdata:/var/lib/mysql]
+  redis:
+    image: redis:7-alpine
+    ports: ["6380:6379"]
+volumes:
+  dbdata:
