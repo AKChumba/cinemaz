@@ -1,4 +1,4 @@
-/* Rupas Cinemaz sign-in / sign-up. Matches the website: flat near-black surfaces, one red accent,
+/* Cinemaz sign-in / sign-up. Matches the website: flat near-black surfaces, one red accent,
    square corners, Archivo headings. Background is an original auditorium illustration (img/auditorium.svg). */
 
 @font-face { font-family: 'Archivo'; src: url('../fonts/archivo-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
@@ -91,7 +91,7 @@ a:hover { color: var(--rc-accent-hover); text-decoration-color: var(--rc-accent-
 
 /* ---- small print under the card ---- */
 .pf-v5-c-login__container::after {
-  content: 'Reserved seating · M-Pesa · QR tickets  |  Rupas Cinemaz, Eldoret';
+  content: 'Cinemaz  ·  Reserved seating  ·  M-Pesa  ·  QR tickets';
   grid-column: 1 / -1; margin-top: 1.25rem; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #71717a;
 }
 

@@ -27,7 +27,7 @@ class TicketService
     }
 
     /** @return array{result:string,ticket:?Ticket} result: ok|used|void|invalid|wrong_day */
-    public function scan(string $payload, int $inspectorId): array
+    public function scan(string $payload, int $inspectorId, ?int $locationId = null): array
     {
         $code = $this->parse($payload);
         if (! $code) {
@@ -35,14 +35,15 @@ class TicketService
             return ['result' => 'invalid', 'ticket' => null];
         }
 
-        return DB::transaction(function () use ($code, $inspectorId) {
+        return DB::transaction(function () use ($code, $inspectorId, $locationId) {
             $t = Ticket::where('code', $code)->lockForUpdate()->first();
             if (! $t) { $this->log(null, $inspectorId, 'invalid'); return ['result' => 'invalid', 'ticket' => null]; }
-            $t->load('booking.showtime.movie', 'booking.showtime.hall', 'showtimeSeat.seat');
+            $t->load('booking.showtime.movie', 'booking.showtime.hall.location', 'showtimeSeat.seat');
 
             $result = match (true) {
                 $t->status === 'used' => 'used',
                 $t->status === 'void' || $t->booking->status !== 'paid' => 'void',
+                $locationId && $t->booking->showtime->hall->location_id !== $locationId => 'wrong_location',
                 ! $this->withinWindow($t) => 'wrong_day',
                 default => 'ok',
             };

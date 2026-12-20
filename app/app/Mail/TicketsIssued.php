@@ -13,7 +13,7 @@ class TicketsIssued extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "Your Rupas Cinemaz tickets · {$this->booking->reference}");
+        return new Envelope(subject: "Your Cinemaz tickets · {$this->booking->reference}");
     }
 
     public function content(): Content

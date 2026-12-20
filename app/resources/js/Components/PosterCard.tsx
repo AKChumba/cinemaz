@@ -3,7 +3,7 @@ import { Movie } from '@/types';
 import { Img } from '@/Components/Media';
 import { mins } from '@/lib/util';
 
-export interface NextTimes { label: string; times: { id: number; time: string; left: number }[] }
+export interface NextTimes { label: string; times: { id: number; time: string; left: number; location?: string | null }[] }
 
 export default function PosterCard({ movie }: { movie: Movie & { next?: NextTimes | null } }) {
     const n = movie.next;
@@ -22,9 +22,10 @@ export default function PosterCard({ movie }: { movie: Movie & { next?: NextTime
                     <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">{n.label}</p>
                     <div className="flex flex-wrap gap-1.5">
                         {n.times.map((t) => (
-                            <Link key={t.id} href={`/showtimes/${t.id}/seats`} className={`border px-2.5 py-1 text-xs font-semibold transition ${t.left ? 'border-zinc-600 text-white hover:border-accent-500 hover:bg-accent-500' : 'pointer-events-none border-ink-700 text-zinc-600 line-through'}`}>{t.time}</Link>
+                            <Link key={t.id} href={`/showtimes/${t.id}/seats`} title={t.location ?? undefined} className={`border px-2.5 py-1 text-xs font-semibold transition ${t.left ? 'border-zinc-600 text-white hover:border-accent-500 hover:bg-accent-500' : 'pointer-events-none border-ink-700 text-zinc-600 line-through'}`}>{t.time}</Link>
                         ))}
                     </div>
+                    {(() => { const l = [...new Set(n.times.map((t) => t.location).filter(Boolean))]; return l.length > 0 && <p className="mt-1.5 text-[10px] text-zinc-500">{l.length === 1 ? l[0] : `${l.length} locations`}</p>; })()}
                 </div>
             ) : (
                 <Link href={`/movies/${movie.slug}`} className="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white">Details →</Link>

@@ -123,3 +123,42 @@ it('sends the customer back to seat selection when the unpaid booking has lapsed
     app(\App\Services\SeatHoldService::class)->releaseExpired();
     $this->actingAs($u)->get("/bookings/{$b->reference}/resume")->assertRedirect(route('seats', $b->showtime_id))->assertSessionHas('error');
 });
+
+it('shows only the showtimes of the locations the visitor picked, and any number can be picked', function () {
+    [$a] = makeShow(); [$b] = makeShow(); [$c] = makeShow();
+    $locs = collect(['Eldoret', 'Nakuru', 'Kitale'])->map(fn ($n) => \App\Models\Location::create(['name' => $n, 'slug' => strtolower($n)]));
+    foreach ([$a, $b, $c] as $i => $s) $s->hall->update(['location_id' => $locs[$i]->id]);
+    $slug = $a->movie->slug;
+    $times = fn ($resp) => collect($resp->viewData('page')['props']['days'])->flatMap(fn ($d) => $d['times'])->pluck('location')->sort()->values()->all();
+
+    $this->get("/movies/{$slug}")->assertOk();   // nothing chosen yet = every location (here only the first movie has shows)
+    $one = $this->get("/movies/{$slug}?loc={$locs[0]->id}");
+    expect($times($one))->toBe(['Eldoret']);
+    $this->get("/movies/{$b->movie->slug}?loc={$locs[0]->id},{$locs[1]->id}")->assertOk();   // two at once is accepted
+    $both = $this->get("/movies/{$b->movie->slug}");   // remembered in the session
+    expect($times($both))->toBe(['Nakuru']);           // movie b only plays in Nakuru, within the remembered {Eldoret, Nakuru}
+});
+
+it('keeps a cashier to their own location', function () {
+    [$here] = makeShow(); [$there] = makeShow();
+    $e = \App\Models\Location::create(['name' => 'Eldoret', 'slug' => 'eldoret']); $n = \App\Models\Location::create(['name' => 'Nakuru', 'slug' => 'nakuru']);
+    $here->hall->update(['location_id' => $e->id]); $there->hall->update(['location_id' => $n->id]);
+    $cashier = user('cashier'); $cashier->update(['location_id' => $e->id]);
+    $this->actingAs($cashier)->get("/admin/counter/{$here->id}")->assertOk();
+    $this->actingAs($cashier)->get("/admin/counter/{$there->id}")->assertForbidden();
+    $this->actingAs(user('manager'))->get("/admin/counter/{$there->id}")->assertOk();
+});
+
+it('flags a ticket scanned at the wrong location without using it up', function () {
+    [$b, $show] = pendingBooking(['A1']);
+    $e = \App\Models\Location::create(['name' => 'Eldoret', 'slug' => 'eldoret']); $n = \App\Models\Location::create(['name' => 'Nakuru', 'slug' => 'nakuru']);
+    $show->hall->update(['location_id' => $e->id]);
+    $show->update(['starts_at' => now()->addHour(), 'ends_at' => now()->addHours(3)]);
+    app(\App\Services\BookingService::class)->finalizePaid($b, 'cash');
+    $t = $b->tickets()->first();
+    $payload = app(\App\Services\TicketService::class)->payload($t);
+    $svc = app(\App\Services\TicketService::class);
+    expect($svc->scan($payload, user('inspector')->id, $n->id)['result'])->toBe('wrong_location');
+    expect($t->fresh()->status)->not->toBe('used');
+    expect($svc->scan($payload, user('inspector')->id, $e->id)['result'])->toBe('ok');
+});

@@ -16,20 +16,20 @@ class ShowtimeController extends Controller
 {
     public function index()
     {
-        $rows = Showtime::with('movie:id,title', 'hall:id,name')->withCount(['seats as sold' => fn ($q) => $q->where('status', 'sold')])
+        $rows = Showtime::with('movie:id,title', 'hall:id,name,location_id', 'hall.location:id,name')->withCount(['seats as sold' => fn ($q) => $q->where('status', 'sold')])
             ->where('starts_at', '>', now()->subDay())->orderBy('starts_at')->get()->map(fn ($s) => [
-                'id' => $s->id, 'movie' => $s->movie->title, 'hall' => $s->hall->name, 'starts_at' => $s->starts_at->format('D j M, g:i A'),
+                'id' => $s->id, 'movie' => $s->movie->title, 'location' => $s->hall->location?->name ?? '-', 'hall' => $s->hall->name, 'starts_at' => $s->starts_at->format('D j M, g:i A'),
                 'price' => 'KES '.number_format($s->price_standard).' / '.number_format($s->price_vip), 'sold' => $s->sold, 'status' => $s->status,
                 'movie_id' => $s->movie_id, 'hall_id' => $s->hall_id, 'raw_start' => $s->starts_at->format('Y-m-d\TH:i'),
                 'price_standard' => $s->price_standard, 'price_vip' => $s->price_vip]);
 
         return Inertia::render('Admin/Resource', [
             'title' => 'Showtimes', 'base' => '/admin/showtimes', 'singular' => 'showtime', 'deleteLabel' => 'Cancel',
-            'columns' => [['key' => 'movie', 'label' => 'Movie'], ['key' => 'hall', 'label' => 'Hall'], ['key' => 'starts_at', 'label' => 'Starts'], ['key' => 'price', 'label' => 'Std / VIP'], ['key' => 'sold', 'label' => 'Sold'], ['key' => 'status', 'label' => 'Status', 'badge' => true]],
+            'columns' => [['key' => 'movie', 'label' => 'Movie'], ['key' => 'location', 'label' => 'Location'], ['key' => 'hall', 'label' => 'Hall'], ['key' => 'starts_at', 'label' => 'Starts'], ['key' => 'price', 'label' => 'Std / VIP'], ['key' => 'sold', 'label' => 'Sold'], ['key' => 'status', 'label' => 'Status', 'badge' => true]],
             'rows' => $rows,
             'fields' => [
                 ['name' => 'movie_id', 'label' => 'Movie', 'type' => 'select', 'options' => Movie::where('status', '!=', 'archived')->orderBy('title')->get()->map(fn ($m) => [$m->id, $m->title])],
-                ['name' => 'hall_id', 'label' => 'Hall', 'type' => 'select', 'options' => Hall::where('is_active', true)->get()->map(fn ($h) => [$h->id, $h->name])],
+                ['name' => 'hall_id', 'label' => 'Hall', 'type' => 'select', 'options' => Hall::with('location:id,name')->where('is_active', true)->orderBy('location_id')->orderBy('name')->get()->map(fn ($h) => [$h->id, ($h->location ? $h->location->name.' · ' : '').$h->name])],
                 ['name' => 'starts_at', 'label' => 'Start', 'type' => 'datetime', 'map' => 'raw_start'],
                 ['name' => 'price_standard', 'label' => 'Standard price (KES)', 'type' => 'number', 'default' => 500],
                 ['name' => 'price_vip', 'label' => 'VIP price (KES)', 'type' => 'number', 'default' => 800],

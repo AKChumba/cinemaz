@@ -175,6 +175,7 @@ class BookingController extends Controller
     public static function showtimeDto(Showtime $s): array
     {
         return ['id' => $s->id, 'movie' => $s->movie->only('title', 'slug', 'poster_url', 'age_rating', 'duration_min'),
+            'location' => $s->hall->location?->name, 'address' => $s->hall->location?->address,
             'hall' => $s->hall->name, 'format' => $s->hall->screen_type, 'starts_at' => $s->starts_at->format('D j M Y'), 'time' => $s->starts_at->format('g:ia')];
     }
 }

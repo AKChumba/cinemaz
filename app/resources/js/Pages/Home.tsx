@@ -22,7 +22,7 @@ export default function Home({ nowShowing, comingSoon }: { nowShowing: M[]; comi
 
     return (
         <SiteLayout>
-            <Head title="Now showing in Eldoret" />
+            <Head title="Now showing" />
             {hero && (
                 <section className="relative h-[78vh] max-h-[760px] min-h-[520px] overflow-hidden bg-ink-900" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
                     {featured.map((m, k) => (

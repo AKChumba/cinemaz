@@ -25,8 +25,8 @@
         <env name="APP_KEY" value="base64:dGVzdGluZ2tleXRlc3RpbmdrZXl0ZXN0aW5na2V5MTI="/>
         <env name="TICKET_SIGNING_KEY" value="test-signing-key"/>
         <env name="KEYCLOAK_BASE_URL" value="http://keycloak.test"/>
-        <env name="KEYCLOAK_REALM" value="rupas-cinemaz"/>
-        <env name="KEYCLOAK_CLIENT_ID" value="rupas-web"/>
+        <env name="KEYCLOAK_REALM" value="cinemaz"/>
+        <env name="KEYCLOAK_CLIENT_ID" value="cinemaz-web"/>
         <env name="KEYCLOAK_CLIENT_SECRET" value="x"/>
         <env name="KEYCLOAK_REDIRECT_URI" value="http://localhost/auth/keycloak/callback"/>
         <env name="CACHE_STORE" value="array"/>

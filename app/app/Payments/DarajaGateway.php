@@ -42,7 +42,7 @@ class DarajaGateway implements PaymentGateway
             'PhoneNumber' => $payment->phone,
             'CallBackURL' => rtrim(config('services.mpesa.callback_url'), '/').'/'.config('services.mpesa.callback_token'),
             'AccountReference' => $reference,
-            'TransactionDesc' => 'Rupas Cinemaz tickets',
+            'TransactionDesc' => 'Cinemaz tickets',
         ]);
         if (! $res->successful() || $res->json('ResponseCode') !== '0') {
             $payment->update(['status' => 'failed', 'result_desc' => $res->json('errorMessage') ?? $res->json('ResponseDescription') ?? 'STK push rejected']);

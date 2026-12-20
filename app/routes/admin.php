@@ -14,11 +14,13 @@ Route::middleware(['auth', 'role:manager,cashier,inspector'])->prefix('admin')->
         Route::resource('movies', Admin\MovieController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('promos', Admin\PromoController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('showtimes', Admin\ShowtimeController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('locations', Admin\LocationController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::get('/halls', [Admin\HallController::class, 'index']);
         Route::post('/halls', [Admin\HallController::class, 'store']);
         Route::put('/halls/{hall}', [Admin\HallController::class, 'update']);
         Route::put('/halls/{hall}/seats', [Admin\HallController::class, 'seats']);
         Route::get('/staff', [Admin\StaffController::class, 'index']);
+        Route::put('/staff/{user}/location', [Admin\StaffController::class, 'location']);
         Route::post('/bookings/{booking}/cancel', [Admin\BookingAdminController::class, 'cancel']);
     });
 

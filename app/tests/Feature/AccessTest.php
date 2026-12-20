@@ -19,7 +19,7 @@ function fakeKeycloak(string $id, string $email, array $roles): void
 }
 
 it('creates a local profile from Keycloak and takes the highest realm role', function () {
-    fakeKeycloak('sub-1', 'amina@t.test', ['default-roles-rupas-cinemaz', 'cashier', 'manager']);
+    fakeKeycloak('sub-1', 'amina@t.test', ['default-roles-cinemaz', 'cashier', 'manager']);
     $this->get('/auth/keycloak/callback')->assertRedirect('/admin');
 
     $u = \App\Models\User::first();

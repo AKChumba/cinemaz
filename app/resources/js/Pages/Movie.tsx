@@ -5,7 +5,7 @@ import { Cert, Img, PlayIcon, TrailerModal } from '@/Components/Media';
 import { Movie as MovieT } from '@/types';
 import { kes, mins, sized, year } from '@/lib/util';
 
-interface Time { id: number; time: string; hall: string; format: string; price: number; vip: number; seats_left: number }
+interface Time { id: number; time: string; location: string; hall: string; format: string; price: number; vip: number; seats_left: number }
 interface Day { date: string; label: string; times: Time[] }
 
 export default function Movie({ movie, days }: { movie: MovieT; days: Day[] }) {
@@ -13,8 +13,8 @@ export default function Movie({ movie, days }: { movie: MovieT; days: Day[] }) {
     const [trailer, setTrailer] = useState(false);
     const halls = useMemo(() => {
         const g = new Map<string, Time[]>();
-        (days[day]?.times ?? []).forEach((t) => g.set(`${t.hall}|${t.format}`, [...(g.get(`${t.hall}|${t.format}`) ?? []), t]));
-        return [...g.entries()];
+        (days[day]?.times ?? []).forEach((t) => g.set(`${t.location}|${t.hall}|${t.format}`, [...(g.get(`${t.location}|${t.hall}|${t.format}`) ?? []), t]));
+        return [...g.entries()].sort(([a], [b]) => a.localeCompare(b));
     }, [days, day]);
 
     return (
@@ -78,10 +78,11 @@ export default function Movie({ movie, days }: { movie: MovieT; days: Day[] }) {
                                 </div>
                                 <div className="space-y-8">
                                     {halls.map(([key, times]) => {
-                                        const [hall, format] = key.split('|');
+                                        const [location, hall, format] = key.split('|');
                                         return (
                                             <div key={key} className="grid gap-4 border-t border-ink-700 pt-5 sm:grid-cols-[180px_1fr]">
                                                 <div>
+                                                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-400">{location}</p>
                                                     <h3 className="font-display text-base font-extrabold uppercase text-white">{hall}</h3>
                                                     <p className="text-xs text-zinc-500">{format} · from {kes(Math.min(...times.map((t) => t.price)))}</p>
                                                 </div>

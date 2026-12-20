@@ -30,7 +30,7 @@ export function Summary({ showtime, lines, discount, children }: { showtime: Sho
                 <div className="min-w-0">
                     <h2 className="font-display text-lg font-extrabold leading-tight text-white">{showtime.movie.title}</h2>
                     <p className="mt-1.5 text-[13px] text-zinc-400">{showtime.starts_at}</p>
-                    <p className="text-[13px] text-zinc-400"><b className="text-white">{showtime.time}</b> · {showtime.hall}</p>
+                    <p className="text-[13px] text-zinc-400"><b className="text-white">{showtime.time}</b> · {showtime.location ? `${showtime.location} · ` : ''}{showtime.hall}</p>
                     <p className="text-[11px] uppercase tracking-wider text-zinc-500">{showtime.format} · {showtime.movie.age_rating}</p>
                 </div>
             </div>

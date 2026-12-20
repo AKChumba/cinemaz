@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Movie;
 
-/** Placeholder poster art until Rupas Cinemaz supplies authentic distributor artwork. */
+/** Placeholder poster art until Cinemaz supplies authentic distributor artwork. */
 class PosterController extends Controller
 {
     public function show(string $slug)

@@ -15,6 +15,8 @@ class User extends Authenticatable
 
     protected $guarded = [];
 
+    public function location() { return $this->belongsTo(Location::class); }
+
     public function isStaff(): bool { return in_array($this->role, self::STAFF, true); }
 
     public function hasRole(string ...$roles): bool

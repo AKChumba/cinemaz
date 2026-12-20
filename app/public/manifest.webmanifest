@@ -1,7 +1,7 @@
 {
-  "name": "Rupas Cinemaz",
-  "short_name": "Rupas",
-  "description": "Book movie tickets at Rupas Cinemaz, Eldoret.",
+  "name": "Cinemaz",
+  "short_name": "Cinemaz",
+  "description": "Book movie tickets at Cinemaz, Eldoret.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

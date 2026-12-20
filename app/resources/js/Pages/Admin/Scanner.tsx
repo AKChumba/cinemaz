@@ -4,13 +4,14 @@ import jsQR from 'jsqr';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { api } from '@/lib/util';
 
-interface Res { result: 'ok' | 'used' | 'void' | 'invalid' | 'wrong_day'; ticket: null | { seat: string; movie: string; hall: string; when: string; customer: string; reference: string; used_at: string | null } }
+interface Res { result: 'ok' | 'used' | 'void' | 'invalid' | 'wrong_day'; ticket: null | { seat: string; movie: string; hall: string; location?: string | null; when: string; customer: string; reference: string; used_at: string | null } }
 const META: Record<string, { label: string; tone: string; hint: string }> = {
     ok: { label: 'VALID · ADMIT', tone: 'bg-emerald-600', hint: 'Ticket checked in.' },
     used: { label: 'ALREADY USED', tone: 'bg-crimson-600', hint: 'This ticket was scanned before.' },
     void: { label: 'TICKET VOID', tone: 'bg-crimson-600', hint: 'Cancelled or unpaid booking.' },
     wrong_day: { label: 'WRONG SHOWING', tone: 'bg-amber-600', hint: 'Not within the entry window for this showing.' },
-    invalid: { label: 'INVALID CODE', tone: 'bg-crimson-600', hint: 'Not a genuine Rupas Cinemaz ticket.' },
+    wrong_location: { label: 'WRONG LOCATION', tone: 'bg-amber-600', hint: 'This ticket is for another Cinemaz location.' },
+    invalid: { label: 'INVALID CODE', tone: 'bg-crimson-600', hint: 'Not a genuine Cinemaz ticket.' },
 };
 
 export default function Scanner({ today }: { today: number }) {

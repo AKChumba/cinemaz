@@ -10,6 +10,7 @@ const NAV: { href: string; label: string; roles: string[]; icon: string }[] = [
     { href: '/admin/bookings', label: 'Bookings', roles: ['manager', 'cashier'], icon: 'M4 6h16M4 12h16M4 18h10' },
     { href: '/admin/movies', label: 'Movies', roles: ['manager'], icon: 'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4' },
     { href: '/admin/showtimes', label: 'Showtimes & pricing', roles: ['manager'], icon: 'M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+    { href: '/admin/locations', label: 'Locations', roles: ['manager'], icon: 'M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z' },
     { href: '/admin/halls', label: 'Halls & seating', roles: ['manager'], icon: 'M3 18h18M5 18v-5h14v5M7 13V9h10v4' },
     { href: '/admin/promos', label: 'Promotions', roles: ['manager'], icon: 'M7 7h.01M3 12l9 9 9-9-9-9H3z' },
     { href: '/admin/reports', label: 'Reports', roles: ['manager'], icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },

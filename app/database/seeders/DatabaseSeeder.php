@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Hall;
+use App\Models\Location;
 use App\Models\Movie;
 use App\Models\PromoCode;
 use App\Models\Seat;
@@ -20,15 +21,24 @@ class DatabaseSeeder extends Seeder
     {
         // Local profiles for the demo Keycloak users (roles are re-synced from Keycloak on every login).
         foreach (['admin' => 'super_admin', 'manager' => 'manager', 'cashier' => 'cashier', 'inspector' => 'inspector', 'customer' => 'customer'] as $u => $role) {
-            User::updateOrCreate(['email' => "$u@rupascinemaz.test"], ['name' => ucfirst($u).' Demo', 'role' => $role]);
+            User::updateOrCreate(['email' => "$u@cinemaz.test"], ['name' => ucfirst($u).' Demo', 'role' => $role]);
         }
 
+        // Demo locations (edit or replace them in Admin > Locations).
+        $locations = [];
+        foreach (['Eldoret' => 'Uasin Gishu Rd, Eldoret', 'Nakuru' => 'Kenyatta Ave, Nakuru', 'Kitale' => 'Kitale Town Centre'] as $city => $address) {
+            $locations[$city] = Location::firstOrCreate(['slug' => Str::slug($city)], ['name' => $city, 'city' => $city, 'address' => $address, 'is_active' => true]);
+        }
+        User::where('email', 'cashier@cinemaz.test')->update(['location_id' => $locations['Eldoret']->id]);
+
         $halls = [
-            ['Hall 1 · Premier', '2D', 9, 14, 7, 2], ['Hall 2 · Cinemaz 3D', '3D', 8, 12, 6, 2], ['Hall 3 · Lounge', '2D', 6, 10, 5, 6],
+            ['Eldoret', 'Hall 1 · Premier', '2D', 9, 14, 7, 2], ['Eldoret', 'Hall 2 · 3D', '3D', 8, 12, 6, 2], ['Eldoret', 'Hall 3 · Lounge', '2D', 6, 10, 5, 6],
+            ['Nakuru', 'Hall 1', '2D', 8, 12, 6, 2], ['Nakuru', 'Hall 2 · 3D', '3D', 7, 10, 5, 2],
+            ['Kitale', 'Hall 1', '2D', 7, 10, 5, 1],
         ];
         $hallModels = [];
-        foreach ($halls as [$name, $type, $rows, $per, $aisle, $vip]) {
-            $hall = Hall::firstOrCreate(['name' => $name], ['screen_type' => $type]);
+        foreach ($halls as [$city, $name, $type, $rows, $per, $aisle, $vip]) {
+            $hall = Hall::firstOrCreate(['location_id' => $locations[$city]->id, 'name' => $name], ['screen_type' => $type]);
             if (! $hall->seats()->exists()) {
                 $batch = [];
                 for ($i = 0; $i < $rows; $i++) for ($n = 1; $n <= $per; $n++) {
@@ -82,7 +92,7 @@ class DatabaseSeeder extends Seeder
                 foreach ($slots as $si => $slot) {
                     $movie = $now[($hi * 2 + $si + $d + 20) % $now->count()];
                     $start = now()->startOfDay()->addDays($d)->setTimeFromTimeString($slot);
-                    [$std, $vip] = $hall->screen_type === '3D' ? [700, 1000] : ($hi === 2 ? [600, 1500] : [500, 800]);
+                    [$std, $vip] = $hall->screen_type === '3D' ? [700, 1000] : ($hall->name === 'Hall 3 · Lounge' ? [600, 1500] : [500, 800]);
                     $show = Showtime::create(['movie_id' => $movie->id, 'hall_id' => $hall->id, 'starts_at' => $start, 'ends_at' => $start->copy()->addMinutes($movie->duration_min + 15),
                         'price_standard' => $std, 'price_vip' => $vip]);
                     ShowtimeSeat::insert($hall->seats()->get()->map(fn ($s) => ['showtime_id' => $show->id, 'seat_id' => $s->id, 'status' => 'available',

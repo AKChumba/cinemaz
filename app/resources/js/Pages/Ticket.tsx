@@ -31,13 +31,14 @@ export default function Ticket({ booking, showtime, tickets }: Props) {
                             <Img src={showtime.movie.poster_url} fallback={`/posters/${showtime.movie.slug}.svg`} alt="" className="hidden w-32 shrink-0 object-cover sm:block" />
                             <div className="flex flex-1 flex-col justify-between p-5">
                                 <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500">Rupas Cinemaz · Admit one</p>
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500">Cinemaz · Admit one</p>
                                     <h2 className="mt-1 font-display text-2xl font-black leading-tight text-white print:text-black">{showtime.movie.title}</h2>
                                 </div>
                                 <dl className="mt-5 grid grid-cols-4 gap-3 text-sm">
                                     <div className="col-span-2"><dt className="label !mb-0.5">Date</dt><dd className="font-semibold text-white print:text-black">{showtime.starts_at}</dd></div>
                                     <div><dt className="label !mb-0.5">Time</dt><dd className="font-semibold text-white print:text-black">{showtime.time}</dd></div>
                                     <div><dt className="label !mb-0.5">Seat</dt><dd className="font-display text-2xl font-black leading-none text-white print:text-black">{t.seat}</dd></div>
+                                    {showtime.location && <div className="col-span-2"><dt className="label !mb-0.5">Location</dt><dd className="text-zinc-300 print:text-black">{showtime.location}{showtime.address ? `, ${showtime.address}` : ''}</dd></div>}
                                     <div className="col-span-2"><dt className="label !mb-0.5">Hall</dt><dd className="text-zinc-300 print:text-black">{showtime.hall}</dd></div>
                                     <div className="col-span-2"><dt className="label !mb-0.5">Guest</dt><dd className="truncate text-zinc-300 print:text-black">{booking.customer_name}</dd></div>
                                 </dl>

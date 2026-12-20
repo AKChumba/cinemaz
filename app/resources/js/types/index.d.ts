@@ -6,7 +6,7 @@ export interface Movie {
 }
 export interface Seat { id: number; row: string; number: number; col: number; type: 'standard' | 'vip' | 'accessible'; price: number; status: 'available' | 'held' | 'sold' | 'mine' }
 export interface SeatMapData { seats: Seat[]; cols: number }
-export interface ShowtimeDto { id: number; movie: { title: string; slug: string; poster_url: string | null; age_rating: string; duration_min: number }; hall: string; format: string; starts_at: string; time: string }
+export interface ShowtimeDto { id: number; movie: { title: string; slug: string; poster_url: string | null; age_rating: string; duration_min: number }; location?: string | null; address?: string | null; hall: string; format: string; starts_at: string; time: string }
 export type PageProps<T = Record<string, unknown>> = T & {
-    app: { name: string; location: string }; auth: { user: AuthUser | null }; flash: { success?: string; error?: string };
+    app: { name: string }; locations: { id: number; name: string; city: string | null }[]; selectedLocations: number[]; auth: { user: AuthUser | null }; flash: { success?: string; error?: string };
 };
