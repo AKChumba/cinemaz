@@ -1,0 +1,54 @@
+name: Deploy
+
+# Runs after CI passes on main, or by hand from the Actions tab.
+# Needs repository secrets: DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY (private key). Without them the job is skipped.
+on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    env:
+      HAS_SECRETS: ${{ secrets.DEPLOY_SSH_KEY != '' && secrets.DEPLOY_HOST != '' }}
+    steps:
+      - name: Check deploy secrets
+        if: env.HAS_SECRETS != 'true'
+        run: echo "Deploy secrets are not set; skipping."
+      - uses: actions/checkout@v4
+        if: env.HAS_SECRETS == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        if: env.HAS_SECRETS == 'true'
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Build frontend
+        if: env.HAS_SECRETS == 'true'
+        working-directory: app
+        run: npm ci --legacy-peer-deps && npm run build
+      - name: Configure SSH
+        if: env.HAS_SECRETS == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+      - name: Ship build and update server
+        if: env.HAS_SECRETS == 'true'
+        run: |
+          T="${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}"
+          ssh -i ~/.ssh/id_deploy "$T" 'bash /var/www/cinemaz/deploy/deploy.sh'
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" app/public/build/ "$T:/var/www/cinemaz/app/public/build/"
