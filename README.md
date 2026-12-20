@@ -8,6 +8,7 @@ Laravel 13 · React + TypeScript (Inertia) · Tailwind · MariaDB · Keycloak si
 
 ```
 app/                Laravel application (customer site, admin portal, APIs)
+mobile/             Customer mobile app (Expo, React Native, TypeScript)
 keycloak/           Realm export (roles, clients) and the sign-in theme
 docker-compose.yml  Local MariaDB + Redis
 ```
@@ -45,6 +46,16 @@ php artisan schedule:work                  # hold expiry and M-Pesa reconciliati
 ```
 
 Sign-in: import `keycloak/cinemaz-realm.json` into Keycloak and point `KEYCLOAK_*` in `.env` at it. The import creates demo users (`admin`, `manager`, `cashier`, `inspector`, `customer`) with a **known demo password and client secret, for local use only**. Never import it as-is into production.
+
+## Mobile app
+Browse films, pick seats, pay with M-Pesa and keep QR tickets on the phone. It talks to the `/api/v1` endpoints and signs in through Keycloak (public client `cinemaz-mobile`, PKCE).
+
+```bash
+cd mobile && npm install
+cp .env.example .env     # EXPO_PUBLIC_API_URL / EXPO_PUBLIC_KEYCLOAK_ISSUER (default: production)
+npx expo start           # scan with a development build; sign-in needs the cinemaz:// scheme
+```
+Sign-in uses the `cinemaz://` redirect, so test it in a development build (`npx expo run:android`) rather than Expo Go.
 
 ## Configuration
 **Movie data (TMDB):** set `TMDB_API_READ_ACCESS_TOKEN`, then `php artisan tmdb:import` (or **Admin → Movies → Import from TMDB**). TMDB ratings are mapped to Kenyan classifications; check them before publishing.

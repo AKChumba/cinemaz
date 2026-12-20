@@ -55,11 +55,14 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "redirectUris": [
-        "cinemaz://callback"
+        "cinemaz://*"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256"
-      }
+      },
+      "webOrigins": [
+        "+"
+      ]
     }
   ],
   "users": [

@@ -80,3 +80,13 @@ it('refuses to hold seats that are already taken', function () {
     $this->postJson("/api/v1/showtimes/{$show->id}/hold", ['seats' => [$s['A1']]], bearerFor(user('customer')))->assertOk();
     $this->postJson("/api/v1/showtimes/{$show->id}/hold", ['seats' => [$s['A1']]], bearerFor(user('customer')))->assertStatus(422)->assertJsonStructure(['message']);
 });
+
+it('returns the booking reference when the M-Pesa prompt fails, so the app retries on the same booking', function () {
+    [$show, $s] = makeShow();
+    $h = bearerFor(user('customer'));
+    Http::fake(['*/oauth/v1/generate*' => Http::response([], 500)]);
+    $hold = $this->postJson("/api/v1/showtimes/{$show->id}/hold", ['seats' => [$s['A1']]], $h)->assertOk()->json();
+    $r = $this->postJson('/api/v1/bookings', ['showtime_id' => $show->id, 'hold_token' => $hold['hold_token'], 'phone' => '0712345678'], $h)->assertStatus(422);
+    expect($r->json('reference'))->not->toBeNull();
+    expect(\App\Models\Booking::count())->toBe(1);
+});

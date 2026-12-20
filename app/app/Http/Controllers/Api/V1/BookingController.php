@@ -65,9 +65,13 @@ class BookingController extends Controller
         try {
             $booking = $bookings->createFromHold($d['hold_token'], (int) $d['showtime_id'],
                 ['name' => $u->name, 'email' => $u->email, 'phone' => $d['phone']], $d['promo'] ?? null, 'online', $u);
+        } catch (BookingException $e) {
+            return $this->fail($e);
+        }
+        try {
             $payments->startMpesa($booking, $d['phone']);
-        } catch (BookingException|PaymentException $e) {
-            return $this->fail($e)->setStatusCode(422);
+        } catch (PaymentException $e) {   // the booking exists: hand back its reference so the app retries on it instead of creating a second one
+            return response()->json(['message' => $e->getMessage(), 'reference' => $booking->reference], 422);
         }
 
         return response()->json(['reference' => $booking->reference, 'total' => $booking->total], 201);
