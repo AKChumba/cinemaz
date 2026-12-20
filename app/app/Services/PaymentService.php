@@ -96,6 +96,20 @@ class PaymentService
         return $final;
     }
 
+    /** What a client polling a booking should see. Reconciles with Daraja if the callback is late. */
+    public function statusFor(Booking $booking): array
+    {
+        if ($booking->status === 'pending') {
+            $pending = $booking->payments()->where('status', 'pending')->whereNotNull('checkout_request_id')->latest()->first();
+            if ($pending && $pending->created_at->lt(now()->subSeconds(12))) $this->reconcile($pending);
+            $booking->refresh();
+        }
+        $last = $booking->payments()->latest('id')->first();
+
+        return ['status' => $booking->status, 'payment' => $last?->status,
+            'message' => in_array($last?->status, ['failed', 'cancelled'], true) ? ($last->result_desc ?: 'Payment was not completed.') : null];
+    }
+
     /** Sweeper: settle STK requests whose callback never arrived. */
     public function reconcilePending(): int
     {

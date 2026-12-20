@@ -86,6 +86,21 @@ class BookingService
     }
 
     /** Counter sale paid in cash: hold -> booking -> tickets in one request. */
+    /**
+     * Pick an unpaid booking up again: if its seats are still ours, extend the hold and return the hold token (null = seats are gone).
+     */
+    public function reopen(Booking $b, int $holdMinutes): ?string
+    {
+        return DB::transaction(function () use ($b, $holdMinutes) {
+            if ($b->status !== 'pending') return null;
+            $seats = ShowtimeSeat::whereIn('id', $b->seat_ids)->where('booking_id', $b->id)->where('status', 'held')->orderBy('id')->lockForUpdate()->get();
+            if ($seats->count() !== count($b->seat_ids)) return null;
+            ShowtimeSeat::whereIn('id', $seats->pluck('id'))->update(['held_until' => now()->addMinutes($holdMinutes)]);
+
+            return $seats->first()->hold_token;
+        });
+    }
+
     public function cashSale(string $token, int $showtimeId, array $customer, ?string $promo, User $cashier): Booking
     {
         $booking = $this->createFromHold($token, $showtimeId, $customer, $promo, 'counter', null, $cashier);

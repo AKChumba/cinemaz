@@ -73,19 +73,12 @@ class BookingController extends Controller
     }
 
     /** Pick up an unpaid booking again (from My Bookings, any device) while its seats are still ours. */
-    public function resume(Request $request, string $reference, SeatHoldService $holds)
+    public function resume(Request $request, string $reference, SeatHoldService $holds, BookingService $bookings)
     {
         $b = Booking::where('reference', $reference)->where('user_id', $request->user()->id)->firstOrFail();
         if ($b->status === 'paid') return redirect()->route('ticket', $b->reference);
 
-        $token = DB::transaction(function () use ($b, $holds) {
-            if ($b->status !== 'pending') return null;
-            $seats = ShowtimeSeat::whereIn('id', $b->seat_ids)->where('booking_id', $b->id)->where('status', 'held')->orderBy('id')->lockForUpdate()->get();
-            if ($seats->count() !== count($b->seat_ids)) return null;
-            ShowtimeSeat::whereIn('id', $seats->pluck('id'))->update(['held_until' => now()->addMinutes($holds->holdMinutes())]);
-
-            return $seats->first()->hold_token;
-        });
+        $token = $bookings->reopen($b, $holds->holdMinutes());
         if (! $token) {
             return redirect()->route('seats', $b->showtime_id)->with('error', 'Those seats were released after the hold ran out. Please choose seats again.');
         }
@@ -124,15 +117,7 @@ class BookingController extends Controller
 
     public function status(Request $request, string $reference, PaymentService $payments)
     {
-        $booking = $this->ownBooking($request, $reference);
-        if ($booking->status === 'pending') {
-            $pending = $booking->payments()->where('status', 'pending')->whereNotNull('checkout_request_id')->latest()->first();
-            if ($pending && $pending->created_at->lt(now()->subSeconds(12))) $payments->reconcile($pending);
-            $booking->refresh();
-        }
-        $last = $booking->payments()->latest('id')->first();
-
-        return ['status' => $booking->status, 'payment' => $last?->status, 'message' => $last?->status === 'failed' || $last?->status === 'cancelled' ? ($last->result_desc ?: 'Payment was not completed.') : null];
+        return $payments->statusFor($this->ownBooking($request, $reference));
     }
 
     public function ticket(Request $request, string $reference, TicketService $tickets)
