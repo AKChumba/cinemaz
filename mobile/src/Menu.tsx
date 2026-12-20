@@ -25,6 +25,9 @@ function Drawer({ visible, onClose }: { visible: boolean; onClose: () => void })
   const nav = useNavigation<any>();
   const { user, signOut } = useAuth();
   const go = (name: string, params?: object) => { onClose(); nav.navigate(name, params); };
+  const role = user?.role ?? '';
+  const canSell = ['cashier', 'manager', 'super_admin'].includes(role);
+  const canScan = ['inspector', 'manager', 'super_admin'].includes(role);
   const tab = (screen: string) => go('Tabs', { screen });
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -49,6 +52,9 @@ function Drawer({ visible, onClose }: { visible: boolean; onClose: () => void })
           <Item label="Now showing" onPress={() => tab('Films')} />
           <Item label="Coming soon" onPress={() => go('ComingSoon')} />
           <Item label="Cinemas & locations" onPress={() => go('Cinemas')} />
+          {canSell || canScan ? <Eyebrow style={{ marginTop: 20, marginBottom: 4 }}>Staff</Eyebrow> : null}
+          {canSell ? <Item label="Counter sales" onPress={() => go('Counter')} /> : null}
+          {canScan ? <Item label="Scan tickets" onPress={() => go('Scanner')} /> : null}
           <Eyebrow style={{ marginTop: 20, marginBottom: 4 }}>Me</Eyebrow>
           <Item label="My tickets" onPress={() => tab('Tickets')} />
           <Item label="Account" onPress={() => tab('Account')} />

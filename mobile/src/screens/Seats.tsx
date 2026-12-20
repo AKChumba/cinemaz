@@ -11,7 +11,7 @@ const MAX = 10;
 
 export default function Seats() {
   const nav = useNavigation<any>();
-  const { showtimeId } = useRoute<any>().params;
+  const { showtimeId, counter } = useRoute<any>().params;
   const { width } = useWindowDimensions();
   const [map, setMap] = useState<SeatMap | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -46,6 +46,7 @@ export default function Seats() {
   };
 
   const hold = async () => {
+    if (counter) { nav.navigate('CounterSale', { showtimeId, seats: chosen, showtime: map.showtime }); return; }
     setBusy(true); setNote(null);
     try {
       const h = await api<Hold>(`/showtimes/${showtimeId}/hold`, { method: 'POST', auth: true, body: { seats: picked } });
@@ -92,7 +93,7 @@ export default function Seats() {
             <Text style={{ color: '#fff', fontWeight: '800' }} numberOfLines={1}>{chosen.length ? chosen.map((s) => `${s.row}${s.number}`).join(', ') : 'Select your seats'}</Text>
             <Text style={{ color: c.muted, fontSize: 12 }}>{chosen.length} seat{chosen.length === 1 ? '' : 's'} · {kes(total)}</Text>
           </View>
-          <Button title="Continue" onPress={hold} busy={busy} disabled={!chosen.length} />
+          <Button title={counter ? 'Sell' : 'Continue'} onPress={hold} busy={busy} disabled={!chosen.length} />
         </View>
       </View>
     </View>

@@ -10,6 +10,10 @@ import { HeaderActions } from './src/Menu';
 import { Wordmark } from './src/ui';
 import Cinemas from './src/screens/Cinemas';
 import ComingSoon from './src/screens/ComingSoon';
+import Counter from './src/screens/Counter';
+import CounterSale from './src/screens/CounterSale';
+import SaleDone from './src/screens/SaleDone';
+import Scanner from './src/screens/Scanner';
 import Auth from './src/screens/Auth';
 import Account from './src/screens/Account';
 import Booking from './src/screens/Booking';
@@ -52,6 +56,10 @@ export default function App() {
               <Stack.Screen name="Booking" component={Booking} options={{ title: 'Your tickets', headerBackVisible: false }} />
               <Stack.Screen name="ComingSoon" component={ComingSoon} options={{ title: 'Coming soon' }} />
               <Stack.Screen name="Cinemas" component={Cinemas} options={{ title: 'Cinemas' }} />
+              <Stack.Screen name="Counter" component={Counter} options={{ title: 'Counter sales' }} />
+              <Stack.Screen name="CounterSale" component={CounterSale} options={{ title: 'Take payment' }} />
+              <Stack.Screen name="SaleDone" component={SaleDone} options={{ title: 'Sale', headerBackVisible: false }} />
+              <Stack.Screen name="Scanner" component={Scanner} options={{ title: 'Scan tickets' }} />
               <Stack.Screen name="Auth" component={Auth} options={{ title: 'Account', presentation: 'modal', headerRight: () => null }} />
             </Stack.Navigator>
           </NavigationContainer>

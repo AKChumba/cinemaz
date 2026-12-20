@@ -1,0 +1,10 @@
+# Android APK for testers (install link on expo.dev). Never submits to a store.
+# Run: npx eas-cli@latest workflow:run .eas/workflows/preview.yml
+name: Preview build (Android APK)
+
+jobs:
+  build_android:
+    type: build
+    params:
+      platform: android
+      profile: preview

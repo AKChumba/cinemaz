@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 /** Signs a real RS256 token and serves the matching JWKS, so the production JWT check is what runs. */
-function bearerFor(User $u): array
+function bearerFor(User $u, array $roles = ['customer']): array
 {
     static $key = null;
     $cnf = getenv('OPENSSL_CONF') ?: (is_file('C:/xampp/php/extras/openssl/openssl.cnf') ? 'C:/xampp/php/extras/openssl/openssl.cnf' : null);   // Windows PHP needs it; Linux does not
@@ -20,7 +20,7 @@ function bearerFor(User $u): array
     Cache::flush();
     Http::fake(['https://auth.test/*' => Http::response(['keys' => [['kty' => 'RSA', 'kid' => 'k1', 'use' => 'sig', 'alg' => 'RS256', 'n' => $b64($d['n']), 'e' => $b64($d['e'])]]])]);
     $jwt = JWT::encode(['iss' => 'https://auth.test/realms/cinemaz', 'sub' => $u->keycloak_id, 'name' => $u->name, 'email' => $u->email,
-        'realm_access' => ['roles' => ['customer']], 'exp' => time() + 600], $pem, 'RS256', 'k1');
+        'realm_access' => ['roles' => $roles], 'exp' => time() + 600], $pem, 'RS256', 'k1');
 
     return ['Authorization' => "Bearer $jwt"];
 }
@@ -89,4 +89,32 @@ it('returns the booking reference when the M-Pesa prompt fails, so the app retri
     $r = $this->postJson('/api/v1/bookings', ['showtime_id' => $show->id, 'hold_token' => $hold['hold_token'], 'phone' => '0712345678'], $h)->assertStatus(422);
     expect($r->json('reference'))->not->toBeNull();
     expect(\App\Models\Booking::count())->toBe(1);
+});
+
+it('lets a cashier sell at the counter from the app, and keeps customers out', function () {
+    [$show, $s] = makeShow(['starts_at' => now()->addHours(3), 'ends_at' => now()->addHours(5)]);
+    $cashier = user('cashier'); $h = bearerFor($cashier, ['cashier']);
+
+    $this->getJson('/api/v1/staff/showtimes', bearerFor(user('customer')))->assertForbidden();
+    $this->getJson('/api/v1/staff/showtimes', $h)->assertOk()->assertJsonPath('0.id', $show->id);
+
+    $r = $this->postJson("/api/v1/staff/showtimes/{$show->id}/sell", ['seats' => [$s['A1'], $s['A2']], 'method' => 'cash', 'customer_name' => 'Walk In'], $h)
+        ->assertCreated()->assertJsonPath('status', 'paid')->assertJsonPath('total', 1000)->json();
+    expect(\App\Models\Booking::where('reference', $r['reference'])->first()->cashier_id)->toBe($cashier->id);
+    $this->getJson("/api/v1/staff/sales/{$r['reference']}/status", $h)->assertOk()->assertJsonPath('status', 'paid');
+    $this->postJson("/api/v1/staff/showtimes/{$show->id}/sell", ['seats' => [$s['A1']], 'method' => 'cash'], $h)->assertStatus(422);   // already sold
+    $this->postJson("/api/v1/staff/showtimes/{$show->id}/sell", ['seats' => [$s['B1']], 'method' => 'mpesa'], $h)->assertStatus(422);   // phone needed
+});
+
+it('lets an inspector scan tickets from the app, once each', function () {
+    [$booking] = pendingBooking(['A1']);
+    app(\App\Services\BookingService::class)->finalizePaid($booking, 'cash');
+    $booking->showtime->update(['starts_at' => now()->addMinutes(30), 'ends_at' => now()->addHours(2)]);
+    $payload = app(\App\Services\TicketService::class)->payload($booking->tickets()->first());
+    $ins = user('inspector'); $h = bearerFor($ins, ['inspector']);
+
+    $this->postJson('/api/v1/staff/scan', ['payload' => $payload], bearerFor(user('customer')))->assertForbidden();
+    $this->postJson('/api/v1/staff/scan', ['payload' => $payload], $h)->assertOk()->assertJsonPath('result', 'ok')->assertJsonPath('ticket.seat', 'A1')->assertJsonPath('today', 1);
+    $this->postJson('/api/v1/staff/scan', ['payload' => $payload], $h)->assertOk()->assertJsonPath('result', 'used');
+    $this->postJson('/api/v1/staff/scan', ['payload' => 'garbage'], $h)->assertOk()->assertJsonPath('result', 'invalid');
 });

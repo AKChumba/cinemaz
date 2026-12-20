@@ -21,3 +21,9 @@ export interface BookingDetail {
   tickets: { seat: string; type: string; status: string; qr: string }[];
 }
 export interface PayStatus { status: string; payment: string | null; message: string | null }
+export interface StaffShow { id: number; movie: string; poster_url: string | null; location: string | null; hall: string; format: string; starts_at: string; left: number; price: number }
+export interface SaleStatus extends PayStatus { reference: string; total: number; tickets: { seat: string; qr: string }[] }
+export interface ScanResult {
+  result: 'ok' | 'used' | 'void' | 'invalid' | 'wrong_day' | 'wrong_location'; today: number;
+  ticket: null | { seat: string; movie: string; hall: string; location?: string | null; when: string; customer: string; reference: string; used_at: string | null };
+}

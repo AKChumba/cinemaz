@@ -32,5 +32,15 @@ Route::prefix('v1')->group(function () {
         Route::get('/bookings/{reference}', [Api\V1\BookingController::class, 'show']);
         Route::get('/bookings/{reference}/status', [Api\V1\BookingController::class, 'status']);
         Route::post('/bookings/{reference}/pay', [Api\V1\BookingController::class, 'pay']);
+
+        // Staff tools (role checked on every call)
+        Route::prefix('staff')->group(function () {
+            Route::middleware('role:cashier,manager')->group(function () {
+                Route::get('/showtimes', [Api\V1\StaffController::class, 'showtimes']);
+                Route::post('/showtimes/{showtime}/sell', [Api\V1\StaffController::class, 'sell']);
+                Route::get('/sales/{reference}/status', [Api\V1\StaffController::class, 'saleStatus']);
+            });
+            Route::post('/scan', [Api\V1\StaffController::class, 'scan'])->middleware('role:inspector,manager');
+        });
     });
 });

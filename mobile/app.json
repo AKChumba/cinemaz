@@ -18,7 +18,17 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.kitocha.cinemaz"
+      "package": "com.kitocha.cinemaz",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -26,9 +36,22 @@
       "output": "single"
     },
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Cinemaz uses the camera to scan ticket QR codes at the entrance.",
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "scheme": "cinemaz",
-    "backgroundColor": "#0a0a0b"
+    "backgroundColor": "#0a0a0b",
+    "extra": {
+      "eas": {
+        "projectId": "d6b2fd1a-80bf-45f2-a3c9-e197e44fe53d"
+      }
+    },
+    "owner": "alvankc"
   }
 }

@@ -1,0 +1,51 @@
+name: Mobile release (EAS build + store submission)
+
+# Push a tag like mobile-v1.0.0 to build and submit both stores, or run it by hand to pick a platform.
+on:
+  push:
+    tags: ['mobile-v*']
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to build
+        type: choice
+        options: [all, ios, android]
+        default: all
+      submit:
+        description: Submit to the stores after the build
+        type: boolean
+        default: true
+
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - name: Build and submit
+        run: >
+          eas build
+          --platform ${{ github.event_name == 'push' && 'all' || inputs.platform }}
+          --profile production
+          --non-interactive
+          --wait
+          ${{ (github.event_name == 'push' || inputs.submit) && '--auto-submit' || '' }}
