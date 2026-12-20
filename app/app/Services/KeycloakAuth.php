@@ -14,7 +14,7 @@ class KeycloakAuth
 
     private function adminUrl(): string
     {
-        return rtrim(config('services.keycloak.base_url'), '/').'/admin/realms/'.config('services.keycloak.realms');
+        return rtrim(config('services.keycloak.admin_url'), '/').'/admin/realms/'.config('services.keycloak.realms');
     }
 
     private function token(array $form): \Illuminate\Http\Client\Response
@@ -62,7 +62,7 @@ class KeycloakAuth
     /** Creates a customer account (the realm's default role is assigned by Keycloak). */
     public function register(string $name, string $email, string $password): void
     {
-        $sa = Http::asForm()->timeout(15)->post(rtrim(config('services.keycloak.base_url'), '/').'/realms/master/protocol/openid-connect/token', [
+        $sa = Http::asForm()->timeout(15)->post(rtrim(config('services.keycloak.admin_url'), '/').'/realms/master/protocol/openid-connect/token', [
             'grant_type' => 'client_credentials',
             'client_id' => config('services.keycloak.admin_client_id'),
             'client_secret' => config('services.keycloak.admin_client_secret'),

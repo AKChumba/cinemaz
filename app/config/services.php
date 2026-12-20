@@ -48,6 +48,7 @@ return [
         'base_url' => env('KEYCLOAK_BASE_URL'),
         'realms' => env('KEYCLOAK_REALM'),
         // master-realm service client limited to managing users of this realm (see keycloak/setup-registrar.sh)
+        'admin_url' => env('KEYCLOAK_ADMIN_URL', env('KEYCLOAK_BASE_URL')),   // internal URL when /realms/master is not public
         'admin_client_id' => env('KEYCLOAK_ADMIN_CLIENT_ID'),
         'admin_client_secret' => env('KEYCLOAK_ADMIN_CLIENT_SECRET'),
     ],
