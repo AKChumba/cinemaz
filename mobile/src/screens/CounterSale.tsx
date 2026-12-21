@@ -2,7 +2,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { api, ApiError } from '../api';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { Seat, ShowtimeInfo } from '../types';
 import { Button, Eyebrow } from '../ui';
 import { kes, when } from '../util';
@@ -36,7 +36,7 @@ export default function CounterSale() {
         <Text style={st.movie}>{showtime.movie.title}</Text>
         <Text style={st.sub}>{showtime.location ? `${showtime.location} · ` : ''}{showtime.hall} · {when(showtime.starts_at)}</Text>
         <View style={st.box}>
-          <Text style={{ color: '#fff', fontWeight: '800' }}>{seats.map((s) => `${s.row}${s.number}`).join(', ')}</Text>
+          <Text style={{ color: c.text, fontWeight: '800' }}>{seats.map((s) => `${s.row}${s.number}`).join(', ')}</Text>
           <Text style={{ color: c.muted, marginTop: 2 }}>{seats.length} seat{seats.length === 1 ? '' : 's'} · {kes(subtotal)}{promo ? ' before promo' : ''}</Text>
         </View>
 
@@ -44,7 +44,7 @@ export default function CounterSale() {
         <View style={{ flexDirection: 'row', gap: 10 }}>
           {(['cash', 'mpesa'] as const).map((m) => (
             <Pressable key={m} onPress={() => setMethod(m)} accessibilityRole="radio" accessibilityState={{ selected: method === m }} style={[st.method, method === m && { borderColor: c.accent, backgroundColor: c.surface }]}>
-              <Text style={{ color: '#fff', fontWeight: '800' }}>{m === 'cash' ? 'Cash' : 'M-Pesa'}</Text>
+              <Text style={{ color: c.text, fontWeight: '800' }}>{m === 'cash' ? 'Cash' : 'M-Pesa'}</Text>
               <Text style={{ color: c.dim, fontSize: 11 }}>{m === 'cash' ? 'Collected at the till' : 'Send a prompt to the phone'}</Text>
             </Pressable>
           ))}
@@ -63,10 +63,10 @@ export default function CounterSale() {
   );
 }
 
-const st = StyleSheet.create({
-  movie: { color: '#fff', fontSize: 20, fontWeight: '900', marginTop: 4 }, sub: { color: c.muted, marginTop: 2, marginBottom: 14, fontSize: 13 },
+const st = themed(() => StyleSheet.create({
+  movie: { color: c.text, fontSize: 20, fontWeight: '900', marginTop: 4 }, sub: { color: c.muted, marginTop: 2, marginBottom: 14, fontSize: 13 },
   box: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, padding: 14 },
   label: { color: c.muted, fontSize: 11, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase', marginTop: 18, marginBottom: 6 },
   method: { flex: 1, borderWidth: 1, borderColor: c.line, padding: 14 },
-  input: { backgroundColor: c.field, color: '#fff', borderWidth: 1, borderColor: c.line, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },
-});
+  input: { backgroundColor: c.field, color: c.text, borderWidth: 1, borderColor: c.line, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },
+}));

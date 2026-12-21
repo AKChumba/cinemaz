@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { api } from '../api';
 import { useLocations } from '../locations';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { HomeFeed } from '../types';
 import { Cert, ErrorBox, Poster } from '../ui';
 import { mins } from '../util';
@@ -22,7 +22,7 @@ export default function ComingSoon() {
   if (err && !feed) return <ErrorBox message={err} onRetry={load} />;
   return (
     <FlatList style={{ backgroundColor: c.bg }} data={feed?.coming_soon ?? []} keyExtractor={(m) => String(m.id)} contentContainerStyle={{ padding: 16, gap: 16 }}
-      refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor="#fff" />}
+      refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor={c.text} />}
       ListEmptyComponent={feed ? <Text style={{ color: c.muted, textAlign: 'center', marginTop: 40 }}>Nothing announced yet. Check back soon.</Text> : undefined}
       renderItem={({ item: m }) => (
         <Pressable onPress={() => nav.navigate('Movie', { slug: m.slug, title: m.title })} style={{ flexDirection: 'row', gap: 14 }} accessibilityRole="button">
@@ -37,7 +37,7 @@ export default function ComingSoon() {
       )} />
   );
 }
-const st = StyleSheet.create({
-  title: { color: '#fff', fontSize: 17, fontWeight: '800' }, sub: { color: c.muted, fontSize: 12 },
+const st = themed(() => StyleSheet.create({
+  title: { color: c.text, fontSize: 17, fontWeight: '800' }, sub: { color: c.muted, fontSize: 12 },
   date: { color: c.accentSoft, fontSize: 12, fontWeight: '700', marginTop: 8 },
-});
+}));

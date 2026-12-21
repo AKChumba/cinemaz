@@ -25,16 +25,16 @@ export default function Tickets() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <Text style={{ color: '#fff', fontSize: 22, fontWeight: '900', padding: 16, paddingTop: 56 }}>My tickets</Text>
+      <Text style={{ color: c.text, fontSize: 22, fontWeight: '900', padding: 16, paddingTop: 56 }}>My tickets</Text>
       {err ? <Text style={{ color: c.accentSoft, paddingHorizontal: 16 }}>{err}</Text> : null}
-      <FlatList data={rows} keyExtractor={(r) => r.reference} refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor="#fff" />}
+      <FlatList data={rows} keyExtractor={(r) => r.reference} refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor={c.text} />}
         ListEmptyComponent={!busy ? <Text style={{ color: c.muted, padding: 16 }}>No bookings yet. Pick a film and book your seats.</Text> : undefined}
         renderItem={({ item: r }) => (
           <Pressable onPress={() => nav.navigate('Booking', { reference: r.reference })} style={{ flexDirection: 'row', gap: 14, padding: 16, borderTopWidth: 1, borderTopColor: c.line }} accessibilityRole="button">
             <Poster url={r.poster} title={r.movie} style={{ width: 62, height: 92 }} />
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-                <Text style={{ color: '#fff', fontWeight: '800', fontSize: 16, flexShrink: 1 }}>{r.movie}</Text>
+                <Text style={{ color: c.text, fontWeight: '800', fontSize: 16, flexShrink: 1 }}>{r.movie}</Text>
                 <Text style={{ color: r.status === 'paid' ? (r.upcoming ? c.ok : c.dim) : c.accentSoft, fontSize: 11, fontWeight: '800', textTransform: 'uppercase' }}>{r.status === 'paid' ? (r.upcoming ? 'Upcoming' : 'Attended') : 'Pay now'}</Text>
               </View>
               <Text style={{ color: c.muted, marginTop: 3 }}>{when(r.starts_at)}</Text>

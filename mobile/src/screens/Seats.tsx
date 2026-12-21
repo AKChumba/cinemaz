@@ -2,7 +2,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { api } from '../api';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { Hold, Seat, SeatMap } from '../types';
 import { Button, ErrorBox } from '../ui';
 import { kes, when } from '../util';
@@ -54,7 +54,7 @@ export default function Seats() {
     } catch (e: any) { setNote(e.message); setPicked([]); load(); } finally { setBusy(false); }
   };
 
-  const colour = (s: Seat) => s.status === 'sold' ? 'transparent' : s.status === 'held' ? c.line : picked.includes(s.id) ? c.accent : s.type === 'vip' ? c.vip : s.type === 'accessible' ? '#38bdf8' : '#3f3f46';
+  const colour = (s: Seat) => s.status === 'sold' ? 'transparent' : s.status === 'held' ? c.line : picked.includes(s.id) ? c.accent : s.type === 'vip' ? c.vip : s.type === 'accessible' ? '#38bdf8' : c.seat;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -81,7 +81,7 @@ export default function Seats() {
           </View>
         </ScrollView>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 20 }}>
-          {[['#3f3f46', 'Standard'], [c.vip, 'VIP'], ['#38bdf8', 'Accessible'], [c.accent, 'Yours'], [c.line, 'Held'], ['transparent', 'Sold']].map(([bg, label]) => (
+          {[[c.seat, 'Standard'], [c.vip, 'VIP'], ['#38bdf8', 'Accessible'], [c.accent, 'Yours'], [c.line, 'Held'], ['transparent', 'Sold']].map(([bg, label]) => (
             <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><View style={{ width: 14, height: 14, backgroundColor: bg, borderWidth: bg === 'transparent' ? 1 : 0, borderColor: c.line }} /><Text style={{ color: c.muted, fontSize: 11 }}>{label}</Text></View>
           ))}
         </View>
@@ -90,7 +90,7 @@ export default function Seats() {
         {note ? <Text style={{ color: c.accentSoft, marginBottom: 8 }}>{note}</Text> : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: '#fff', fontWeight: '800' }} numberOfLines={1}>{chosen.length ? chosen.map((s) => `${s.row}${s.number}`).join(', ') : 'Select your seats'}</Text>
+            <Text style={{ color: c.text, fontWeight: '800' }} numberOfLines={1}>{chosen.length ? chosen.map((s) => `${s.row}${s.number}`).join(', ') : 'Select your seats'}</Text>
             <Text style={{ color: c.muted, fontSize: 12 }}>{chosen.length} seat{chosen.length === 1 ? '' : 's'} · {kes(total)}</Text>
           </View>
           <Button title={counter ? 'Sell' : 'Continue'} onPress={hold} busy={busy} disabled={!chosen.length} />
@@ -100,9 +100,9 @@ export default function Seats() {
   );
 }
 
-const st = StyleSheet.create({
-  movie: { color: '#fff', fontSize: 20, fontWeight: '900' },
+const st = themed(() => StyleSheet.create({
+  movie: { color: c.text, fontSize: 20, fontWeight: '900' },
   sub: { color: c.muted, marginTop: 2, marginBottom: 18, fontSize: 13 },
-  screen: { borderTopWidth: 3, borderTopColor: '#fff', alignItems: 'center', paddingTop: 6, marginBottom: 20, marginHorizontal: 24 },
+  screen: { borderTopWidth: 3, borderTopColor: c.text, alignItems: 'center', paddingTop: 6, marginBottom: 20, marginHorizontal: 24 },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, padding: 16, paddingBottom: 28, backgroundColor: c.surface, borderTopWidth: 1, borderTopColor: c.line },
-});
+}));

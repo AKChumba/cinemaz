@@ -1,7 +1,8 @@
-import { DarkTheme, NavigationContainer } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
+import { useRef } from 'react';
 import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/auth';
@@ -22,17 +23,16 @@ import Home from './src/screens/Home';
 import Movie from './src/screens/Movie';
 import Seats from './src/screens/Seats';
 import Tickets from './src/screens/Tickets';
-import { c } from './src/theme';
+import { c, ThemeProvider, useTheme } from './src/theme';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
-const theme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: c.bg, card: c.bg, border: c.line, primary: c.accent, text: c.text } };
 
 const icon = (glyph: string) => ({ color }: { color: string }) => <Text style={{ color, fontSize: 18 }}>{glyph}</Text>;
 
 function Tabs() {
   return (
-    <Tab.Navigator screenOptions={{ headerShown: true, headerStyle: { backgroundColor: c.bg, borderBottomColor: c.line, borderBottomWidth: 1 }, headerShadowVisible: false, headerTitle: () => <Wordmark />, headerTitleAlign: 'left', headerRight: () => <HeaderActions />, tabBarActiveTintColor: '#fff', tabBarInactiveTintColor: c.dim, tabBarStyle: { backgroundColor: c.bg, borderTopColor: c.line },
+    <Tab.Navigator screenOptions={{ headerShown: true, headerStyle: { backgroundColor: c.bg, borderBottomColor: c.line, borderBottomWidth: 1 }, headerShadowVisible: false, headerTitle: () => <Wordmark />, headerTitleAlign: 'left', headerRight: () => <HeaderActions />, tabBarActiveTintColor: c.text, tabBarInactiveTintColor: c.dim, tabBarStyle: { backgroundColor: c.bg, borderTopColor: c.line },
       tabBarLabelStyle: { fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 } }}>
       <Tab.Screen name="Films" component={Home} options={{ tabBarIcon: icon('▤') }} />
       <Tab.Screen name="Tickets" component={Tickets} options={{ tabBarIcon: icon('🎟') }} />
@@ -41,14 +41,15 @@ function Tabs() {
   );
 }
 
-export default function App() {
+function Navigation() {
+  const { mode } = useTheme();
+  const saved = useRef<any>(undefined);   // keeps the current screen across a theme change
+  const base = mode === 'dark' ? DarkTheme : DefaultTheme;
+  const theme = { ...base, colors: { ...base.colors, background: c.bg, card: c.bg, border: c.line, primary: c.accent, text: c.text } };
   return (
-    <SafeAreaProvider>
-      <AuthProvider>
-        <LocationsProvider>
-          <NavigationContainer theme={theme}>
-            <StatusBar style="light" />
-            <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: c.bg }, headerTintColor: '#fff', headerTitleStyle: { fontWeight: '800' }, headerRight: () => <HeaderActions />, contentStyle: { backgroundColor: c.bg } }}>
+    <NavigationContainer key={mode} theme={theme} initialState={saved.current} onStateChange={(s) => { saved.current = s; }}>
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
+      <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: c.bg }, headerTintColor: c.text, headerTitleStyle: { fontWeight: '800' }, headerRight: () => <HeaderActions />, contentStyle: { backgroundColor: c.bg } }}>
               <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
               <Stack.Screen name="Movie" component={Movie} options={({ route }: any) => ({ title: route.params?.title ?? '' })} />
               <Stack.Screen name="Seats" component={Seats} options={{ title: 'Choose seats' }} />
@@ -62,9 +63,20 @@ export default function App() {
               <Stack.Screen name="Scanner" component={Scanner} options={{ title: 'Scan tickets' }} />
               <Stack.Screen name="Auth" component={Auth} options={{ title: 'Account', presentation: 'modal', headerRight: () => null }} />
             </Stack.Navigator>
-          </NavigationContainer>
+    </NavigationContainer>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <LocationsProvider>
+          <Navigation />
         </LocationsProvider>
       </AuthProvider>
     </SafeAreaProvider>
+    </ThemeProvider>
   );
 }

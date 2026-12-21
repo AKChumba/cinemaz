@@ -29,7 +29,7 @@ export default function SaleDone() {
   return (
     <ScrollView contentContainerStyle={{ padding: 20, alignItems: 'center' }} style={{ backgroundColor: c.bg }}>
       <Eyebrow>{paid ? 'Sale complete' : failed ? 'Not paid' : 'Waiting for M-Pesa'}</Eyebrow>
-      <Text style={{ color: paid ? '#34d399' : '#fff', fontSize: 30, fontWeight: '900', marginTop: 6 }}>{paid ? '✓ Paid' : failed ? 'Cancelled' : 'Waiting…'}</Text>
+      <Text style={{ color: paid ? c.ok : c.text, fontSize: 30, fontWeight: '900', marginTop: 6 }}>{paid ? '✓ Paid' : failed ? 'Cancelled' : 'Waiting…'}</Text>
       <Text style={{ color: c.muted, marginTop: 4 }}>Ref {reference}{s ? ` · ${kes(s.total)}` : ''}</Text>
       {s?.message ? <Text style={{ color: c.accentSoft, marginTop: 10, textAlign: 'center' }}>{s.message}</Text> : null}
       {err && !s ? <Text style={{ color: c.accentSoft, marginTop: 10 }}>{err}</Text> : null}
@@ -38,7 +38,7 @@ export default function SaleDone() {
       {paid ? s!.tickets.map((t) => (
         <View key={t.qr} style={{ alignItems: 'center', marginTop: 22 }}>
           <View style={{ backgroundColor: '#fff', padding: 14 }}><QRCode value={t.qr} size={size} /></View>
-          <Text style={{ color: '#fff', fontSize: 22, fontWeight: '900', marginTop: 8 }}>Seat {t.seat}</Text>
+          <Text style={{ color: c.text, fontSize: 22, fontWeight: '900', marginTop: 8 }}>Seat {t.seat}</Text>
         </View>
       )) : null}
       <Button title={paid || failed ? 'New sale' : 'Back to showings'} variant={paid ? 'primary' : 'ghost'} onPress={() => nav.navigate('Counter')} style={{ marginTop: 28, alignSelf: 'stretch' }} />

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
 import { api, ApiError } from '../api';
 import { useAuth } from '../auth';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { BookingDetail, Hold, PayStatus, ShowtimeInfo } from '../types';
 import { Button } from '../ui';
 import { kes, store, when } from '../util';
@@ -76,26 +76,26 @@ export default function Checkout() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
-        {st && <><Text style={{ color: '#fff', fontSize: 20, fontWeight: '900' }}>{st.movie.title}</Text><Text style={{ color: c.muted, marginTop: 2 }}>{st.location ? `${st.location} · ` : ''}{st.hall} · {when(st.starts_at)}</Text></>}
+        {st && <><Text style={{ color: c.text, fontSize: 20, fontWeight: '900' }}>{st.movie.title}</Text><Text style={{ color: c.muted, marginTop: 2 }}>{st.location ? `${st.location} · ` : ''}{st.hall} · {when(st.starts_at)}</Text></>}
         <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.line, marginVertical: 16, paddingVertical: 12 }}>
           {lines.map((s) => <View key={s.id} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 3 }}><Text style={{ color: c.text }}>Seat {s.label} <Text style={{ color: c.dim }}>{s.type}</Text></Text><Text style={{ color: c.text }}>{kes(s.price)}</Text></View>)}
           {booking && booking.discount > 0 && <Text style={{ color: c.ok }}>Promo applied: −{kes(booking.discount)}</Text>}
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}><Text style={{ color: '#fff', fontWeight: '900' }}>Total</Text><Text style={{ color: '#fff', fontWeight: '900' }}>{kes(total)}</Text></View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}><Text style={{ color: c.text, fontWeight: '900' }}>Total</Text><Text style={{ color: c.text, fontWeight: '900' }}>{kes(total)}</Text></View>
         </View>
 
         {phase === 'form' && (
           <>
             {left !== null && <Text style={{ color: left < 60 ? c.accentSoft : c.muted, marginBottom: 12 }}>{left > 0 ? `Seats held for ${mm}` : 'Your hold has run out. Go back and choose seats again.'}</Text>}
-            <Text style={lbl}>M-Pesa number</Text>
-            <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" placeholder="0712 345 678" placeholderTextColor={c.dim} style={inp} accessibilityLabel="M-Pesa phone number" />
-            {!ref && <><Text style={[lbl, { marginTop: 14 }]}>Promo code (optional)</Text><TextInput value={promo} onChangeText={(t) => setPromo(t.toUpperCase())} autoCapitalize="characters" placeholder="WELCOME10" placeholderTextColor={c.dim} style={inp} /></>}
+            <Text style={f.lbl}>M-Pesa number</Text>
+            <TextInput value={phone} onChangeText={setPhone} keyboardType="phone-pad" placeholder="0712 345 678" placeholderTextColor={c.dim} style={f.inp} accessibilityLabel="M-Pesa phone number" />
+            {!ref && <><Text style={[f.lbl, { marginTop: 14 }]}>Promo code (optional)</Text><TextInput value={promo} onChangeText={(t) => setPromo(t.toUpperCase())} autoCapitalize="characters" placeholder="WELCOME10" placeholderTextColor={c.dim} style={f.inp} /></>}
             {msg && <Text style={{ color: c.accentSoft, marginTop: 14 }}>{msg}</Text>}
             <Button title={`Pay ${kes(total)} with M-Pesa`} onPress={pay} busy={busy} disabled={left === 0 || !user} style={{ marginTop: 20 }} />
           </>
         )}
         {phase === 'waiting' && (
           <View style={{ alignItems: 'center', paddingVertical: 30 }}>
-            <Text style={{ color: '#fff', fontSize: 18, fontWeight: '900', textAlign: 'center' }}>Check your phone</Text>
+            <Text style={{ color: c.text, fontSize: 18, fontWeight: '900', textAlign: 'center' }}>Check your phone</Text>
             <Text style={{ color: c.muted, textAlign: 'center', marginTop: 8, lineHeight: 20 }}>Enter your M-Pesa PIN on the prompt we sent to {phone}. This page updates by itself once the payment is confirmed.</Text>
           </View>
         )}
@@ -111,5 +111,4 @@ export default function Checkout() {
   );
 }
 
-const lbl = { color: c.muted, fontSize: 11, fontWeight: '700' as const, letterSpacing: 1.6, textTransform: 'uppercase' as const, marginBottom: 6 };
-const inp = { backgroundColor: c.field, borderWidth: 1, borderColor: c.line, color: '#fff', paddingHorizontal: 12, paddingVertical: 13, fontSize: 16, borderRadius: 2 };
+const f = themed(() => ({ lbl: { color: c.muted, fontSize: 11, fontWeight: '700' as const, letterSpacing: 1.6, textTransform: 'uppercase' as const, marginBottom: 6 }, inp: { backgroundColor: c.field, borderWidth: 1, borderColor: c.line, color: c.text, paddingHorizontal: 12, paddingVertical: 13, fontSize: 16, borderRadius: 2 } }));

@@ -13,7 +13,7 @@ export default function Cinemas() {
         return (
           <View key={l.id} style={{ borderWidth: 1, borderColor: on ? c.accent : c.line, backgroundColor: c.surface, padding: 16 }}>
             <Eyebrow>{l.city ?? 'Cinema'}</Eyebrow>
-            <Text style={{ color: '#fff', fontSize: 18, fontWeight: '800', marginTop: 4 }}>{l.name}</Text>
+            <Text style={{ color: c.text, fontSize: 18, fontWeight: '800', marginTop: 4 }}>{l.name}</Text>
             {l.address ? <Text style={{ color: c.muted, marginTop: 4 }}>{l.address}</Text> : null}
             {l.phone ? <Text style={{ color: c.muted, marginTop: 2 }}>{l.phone}</Text> : null}
             <Button title={on ? '✓ Selected' : 'Show this cinema'} variant={on ? 'primary' : 'ghost'} style={{ marginTop: 12 }}

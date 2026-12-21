@@ -2,7 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAuth } from '../auth';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { Button, Eyebrow, Wordmark } from '../ui';
 
 export default function Auth({ route }: any) {
@@ -40,7 +40,7 @@ export default function Auth({ route }: any) {
         {err ? <Text style={st.err} accessibilityRole="alert">{err}</Text> : null}
         <Button title={up ? 'Create account' : 'Sign in'} onPress={submit} busy={busy} style={{ marginTop: 20 }} />
         <Text style={st.switch} onPress={() => { setMode(up ? 'in' : 'up'); setErr(null); }}>
-          {up ? 'Already have an account? ' : 'New to Cinemaz? '}<Text style={{ color: '#fff', fontWeight: '800' }}>{up ? 'Sign in' : 'Create an account'}</Text>
+          {up ? 'Already have an account? ' : 'New to Cinemaz? '}<Text style={{ color: c.text, fontWeight: '800' }}>{up ? 'Sign in' : 'Create an account'}</Text>
         </Text>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -56,10 +56,10 @@ const Field = forwardRef<any, TextInputProps & { label: string }>(({ label, ...p
   </View>
 ));
 
-const st = StyleSheet.create({
-  h1: { color: '#fff', fontSize: 26, fontWeight: '900', marginTop: 6, marginBottom: 8 },
+const st = themed(() => StyleSheet.create({
+  h1: { color: c.text, fontSize: 26, fontWeight: '900', marginTop: 6, marginBottom: 8 },
   label: { color: c.muted, fontSize: 11, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 6 },
-  input: { backgroundColor: c.field, color: '#fff', borderWidth: 1, borderColor: c.line, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },
+  input: { backgroundColor: c.field, color: c.text, borderWidth: 1, borderColor: c.line, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16 },
   err: { color: c.accentSoft, marginTop: 14, lineHeight: 20 },
   switch: { color: c.muted, textAlign: 'center', marginTop: 22 },
-});
+}));

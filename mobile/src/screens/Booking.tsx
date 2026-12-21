@@ -25,7 +25,7 @@ export default function Booking() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg, padding: 16 }}>
       <Eyebrow>{b.status === 'paid' ? 'Booking confirmed' : b.status === 'pending' ? 'Awaiting payment' : b.status}</Eyebrow>
-      <Text style={{ color: '#fff', fontSize: 22, fontWeight: '900', marginTop: 4 }}>{s.movie.title}</Text>
+      <Text style={{ color: c.text, fontSize: 22, fontWeight: '900', marginTop: 4 }}>{s.movie.title}</Text>
       <Text style={{ color: c.muted, marginTop: 2 }}>{when(s.starts_at)}</Text>
       <Text style={{ color: c.muted }}>{s.location ? `${s.location} · ` : ''}{s.hall}{s.address ? ` · ${s.address}` : ''}</Text>
       <Text style={{ color: c.dim, fontSize: 12, marginTop: 6 }}>Ref {b.reference} · {kes(b.total)}</Text>
@@ -38,7 +38,7 @@ export default function Booking() {
                 <View style={{ backgroundColor: '#fff', padding: 18, opacity: t.status === 'used' ? 0.35 : 1 }}>
                   <QRCode value={t.qr} size={Math.min(240, page - 80)} />
                 </View>
-                <Text style={{ color: '#fff', fontSize: 28, fontWeight: '900', marginTop: 14 }}>Seat {t.seat}</Text>
+                <Text style={{ color: c.text, fontSize: 28, fontWeight: '900', marginTop: 14 }}>Seat {t.seat}</Text>
                 <Text style={{ color: t.status === 'used' ? c.accentSoft : c.muted, textTransform: 'uppercase', letterSpacing: 1.5, fontSize: 12 }}>
                   {t.status === 'used' ? 'Already scanned' : `${t.type} · ticket ${index + 1} of ${b.tickets.length}`}
                 </Text>

@@ -5,7 +5,7 @@ import { Trailer } from '../Trailer';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useLocations } from '../locations';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { Day, Movie } from '../types';
 import { Button, Cert, ErrorBox, Eyebrow, Poster } from '../ui';
 import { img, kes, mins } from '../util';
@@ -58,7 +58,7 @@ export default function MovieScreen() {
       <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
           <Cert value={m.age_rating} /><Text style={st.meta}>{mins(m.duration_min)}</Text>
-          {m.genre ? <Text style={st.meta}>{m.genre}</Text> : null}{m.score ? <Text style={[st.meta, { color: '#fff', fontWeight: '800' }]}>★ {m.score.toFixed(1)}</Text> : null}
+          {m.genre ? <Text style={st.meta}>{m.genre}</Text> : null}{m.score ? <Text style={[st.meta, { color: c.text, fontWeight: '800' }]}>★ {m.score.toFixed(1)}</Text> : null}
         </View>
         {m.tagline ? <Text style={{ color: c.muted, fontStyle: 'italic', marginTop: 10 }}>{m.tagline}</Text> : null}
         {m.trailer_url ? <Button title="▶  Watch trailer" variant="ghost" onPress={() => setTrailer(true)} style={{ marginTop: 14 }} /> : null}
@@ -70,7 +70,7 @@ export default function MovieScreen() {
               {data.days.map((d, i) => {
                 const dt = new Date(`${d.date}T00:00`);
                 return (
-                  <Pressable key={d.date} onPress={() => setDay(i)} style={[st.day, i === day && { backgroundColor: '#fff', borderColor: '#fff' }]} accessibilityRole="tab" accessibilityState={{ selected: i === day }}>
+                  <Pressable key={d.date} onPress={() => setDay(i)} style={[st.day, i === day && { backgroundColor: c.text, borderColor: c.text }]} accessibilityRole="tab" accessibilityState={{ selected: i === day }}>
                     <Text style={[st.dayS, i === day && { color: c.bg }]}>{dt.toLocaleDateString('en-GB', { weekday: 'short' }).toUpperCase()}</Text>
                     <Text style={[st.dayN, i === day && { color: c.bg }]}>{dt.getDate()}</Text>
                     <Text style={[st.dayS, i === day && { color: c.bg }]}>{dt.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase()}</Text>
@@ -83,7 +83,7 @@ export default function MovieScreen() {
               return (
                 <View key={key} style={{ borderTopWidth: 1, borderTopColor: c.line, paddingVertical: 14 }}>
                   <Text style={{ color: c.accent, fontSize: 10, fontWeight: '800', letterSpacing: 2 }}>{place.toUpperCase()}</Text>
-                  <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15, textTransform: 'uppercase' }}>{hall}</Text>
+                  <Text style={{ color: c.text, fontWeight: '800', fontSize: 15, textTransform: 'uppercase' }}>{hall}</Text>
                   <Text style={{ color: c.dim, fontSize: 12, marginBottom: 10 }}>{format} · from {kes(Math.min(...times.map((t) => t.price)))}</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                     {times.map((t) => (
@@ -100,20 +100,20 @@ export default function MovieScreen() {
           </>
         )}
         <Text style={st.h2}>Synopsis</Text>
-        <Text style={{ color: '#d4d4d8', lineHeight: 22 }}>{m.synopsis}</Text>
-        {m.director ? <Text style={{ color: c.muted, marginTop: 16 }}>Director: <Text style={{ color: '#fff' }}>{m.director}</Text></Text> : null}
+        <Text style={{ color: c.body, lineHeight: 22 }}>{m.synopsis}</Text>
+        {m.director ? <Text style={{ color: c.muted, marginTop: 16 }}>Director: <Text style={{ color: c.text }}>{m.director}</Text></Text> : null}
       </View>
     </ScrollView>
   );
 }
 
-const st = StyleSheet.create({
-  h1: { color: '#fff', fontSize: 26, fontWeight: '900', lineHeight: 29, marginTop: 4 },
-  h2: { color: '#fff', fontSize: 18, fontWeight: '900', textTransform: 'uppercase', marginTop: 26, marginBottom: 12 },
+const st = themed(() => StyleSheet.create({
+  h1: { color: c.text, fontSize: 26, fontWeight: '900', lineHeight: 29, marginTop: 4 },
+  h2: { color: c.text, fontSize: 18, fontWeight: '900', textTransform: 'uppercase', marginTop: 26, marginBottom: 12 },
   meta: { color: c.muted, fontSize: 13 },
   day: { width: 62, borderWidth: 1, borderColor: c.line, paddingVertical: 8, alignItems: 'center', marginRight: 8 },
   dayS: { color: c.muted, fontSize: 9, fontWeight: '800', letterSpacing: 1.5 },
-  dayN: { color: '#fff', fontSize: 22, fontWeight: '900' },
+  dayN: { color: c.text, fontSize: 22, fontWeight: '900' },
   time: { minWidth: 92, borderWidth: 1, borderColor: c.dim, paddingVertical: 8, paddingHorizontal: 12, alignItems: 'center' },
-  timeT: { color: '#fff', fontSize: 17, fontWeight: '800' },
-});
+  timeT: { color: c.text, fontSize: 17, fontWeight: '800' },
+}));

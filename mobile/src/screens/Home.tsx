@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { api } from '../api';
 import { useLocations } from '../locations';
-import { c } from '../theme';
+import { c, themed } from '../theme';
 import { HomeFeed } from '../types';
 import { Button, Cert, ErrorBox, Eyebrow, Poster } from '../ui';
 import { mins } from '../util';
@@ -36,7 +36,7 @@ export default function Home() {
         numColumns={2}
         columnWrapperStyle={{ gap: 14, paddingHorizontal: 16 }}
         contentContainerStyle={{ paddingBottom: 32 }}
-        refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor="#fff" />}
+        refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor={c.text} />}
         ListHeaderComponent={<Eyebrow style={{ margin: 16 }}>Now showing</Eyebrow>}
         renderItem={({ item: m }) => (
           <Pressable style={{ flex: 1, marginBottom: 22 }} onPress={() => nav.navigate('Movie', { slug: m.slug, title: m.title })} accessibilityRole="button">
@@ -90,14 +90,14 @@ function LocationSheet({ visible, onClose }: { visible: boolean; onClose: () => 
   );
 }
 
-const st = StyleSheet.create({
+const st = themed(() => StyleSheet.create({
   bar: { paddingTop: 10, paddingBottom: 10, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.line, backgroundColor: c.bg },
   chip: { borderWidth: 1, borderColor: c.line, paddingHorizontal: 10, paddingVertical: 7 },
   chipText: { color: c.text, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
-  title: { color: '#fff', fontSize: 15, fontWeight: '800', marginTop: 8 },
+  title: { color: c.text, fontSize: 15, fontWeight: '800', marginTop: 8 },
   sub: { color: c.muted, fontSize: 12 },
   next: { color: c.accentSoft, fontSize: 11, fontWeight: '700', marginTop: 6 },
   sheet: { backgroundColor: c.surface, padding: 20, paddingBottom: 36, borderTopWidth: 1, borderTopColor: c.line },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12 },
   box: { width: 22, height: 22, borderWidth: 1.5, borderColor: c.dim, alignItems: 'center', justifyContent: 'center' },
-});
+}));
