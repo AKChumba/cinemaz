@@ -21,11 +21,11 @@ export default function Movie({ movie, days }: { movie: MovieT; days: Day[] }) {
         <SiteLayout>
             <Head title={movie.title} />
             <section className="relative">
-                <div className="theme-dark relative h-[56vh] max-h-[620px] min-h-[360px] overflow-hidden bg-ink-900">
+                <div className="relative h-[56vh] max-h-[620px] min-h-[360px] overflow-hidden bg-ink-900">
                     <Img src={sized(movie.backdrop_url, 'w1280')} fallback={`/posters/${movie.slug}.svg`} alt="" className="h-full w-full object-cover object-[50%_25%]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-ink-950/20" />
                     {movie.trailer_url && (
-                        <button onClick={() => setTrailer(true)} className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-fg text-fg transition hover:bg-fg hover:text-ink-950" aria-label="Play trailer">
+                        <button onClick={() => setTrailer(true)} className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/40 text-white transition hover:bg-white hover:text-black" aria-label="Play trailer">
                             <svg viewBox="0 0 24 24" className="ml-1 h-8 w-8" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                         </button>
                     )}
