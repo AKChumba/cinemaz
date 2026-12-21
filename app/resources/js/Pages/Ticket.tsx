@@ -21,7 +21,7 @@ export default function Ticket({ booking, showtime, tickets }: Props) {
                     <div>
                         <p className="eyebrow !text-emerald-400">Booking confirmed</p>
                         <h1 className="mt-1 font-display text-3xl font-black uppercase">Your tickets</h1>
-                        <p className="mt-1 text-sm text-zinc-400">Reference <b className="font-mono text-white">{booking.reference}</b>. Show a QR code at the entrance.</p>
+                        <p className="mt-1 text-sm text-zinc-400">Reference <b className="font-mono text-fg">{booking.reference}</b>. Show a QR code at the entrance.</p>
                     </div>
                     <button className="btn-ghost" onClick={() => window.print()}>Print / save PDF</button>
                 </div>
@@ -32,12 +32,12 @@ export default function Ticket({ booking, showtime, tickets }: Props) {
                             <div className="flex flex-1 flex-col justify-between p-5">
                                 <div>
                                     <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-500">Cinemaz · Admit one</p>
-                                    <h2 className="mt-1 font-display text-2xl font-black leading-tight text-white print:text-black">{showtime.movie.title}</h2>
+                                    <h2 className="mt-1 font-display text-2xl font-black leading-tight text-fg print:text-black">{showtime.movie.title}</h2>
                                 </div>
                                 <dl className="mt-5 grid grid-cols-4 gap-3 text-sm">
-                                    <div className="col-span-2"><dt className="label !mb-0.5">Date</dt><dd className="font-semibold text-white print:text-black">{showtime.starts_at}</dd></div>
-                                    <div><dt className="label !mb-0.5">Time</dt><dd className="font-semibold text-white print:text-black">{showtime.time}</dd></div>
-                                    <div><dt className="label !mb-0.5">Seat</dt><dd className="font-display text-2xl font-black leading-none text-white print:text-black">{t.seat}</dd></div>
+                                    <div className="col-span-2"><dt className="label !mb-0.5">Date</dt><dd className="font-semibold text-fg print:text-black">{showtime.starts_at}</dd></div>
+                                    <div><dt className="label !mb-0.5">Time</dt><dd className="font-semibold text-fg print:text-black">{showtime.time}</dd></div>
+                                    <div><dt className="label !mb-0.5">Seat</dt><dd className="font-display text-2xl font-black leading-none text-fg print:text-black">{t.seat}</dd></div>
                                     {showtime.location && <div className="col-span-2"><dt className="label !mb-0.5">Location</dt><dd className="text-zinc-300 print:text-black">{showtime.location}{showtime.address ? `, ${showtime.address}` : ''}</dd></div>}
                                     <div className="col-span-2"><dt className="label !mb-0.5">Hall</dt><dd className="text-zinc-300 print:text-black">{showtime.hall}</dd></div>
                                     <div className="col-span-2"><dt className="label !mb-0.5">Guest</dt><dd className="truncate text-zinc-300 print:text-black">{booking.customer_name}</dd></div>

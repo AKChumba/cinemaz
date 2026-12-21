@@ -1,3 +1,4 @@
+import ThemeToggle from '@/Components/ThemeToggle';
 import { Link, router, usePage } from '@inertiajs/react';
 import { PropsWithChildren, useState } from 'react';
 import Brand from '@/Components/Brand';
@@ -38,14 +39,15 @@ export default function AdminLayout({ title, children }: PropsWithChildren<{ tit
                 <div className="absolute inset-x-0 bottom-0 border-t border-ink-700 p-4 text-sm">
                     <p className="truncate font-semibold text-zinc-200">{auth.user!.name}</p>
                     <p className="mb-2 text-xs capitalize text-accent-400">{role.replace('_', ' ')}</p>
-                    <div className="flex gap-3 text-xs"><Link href="/" className="text-zinc-400 hover:text-white">Customer site</Link><button onClick={() => router.post('/logout')} className="text-crimson-500">Sign out</button></div>
+                    <ThemeToggle className="mb-3" />
+                    <div className="flex gap-3 text-xs"><Link href="/" className="text-zinc-400 hover:text-fg">Customer site</Link><button onClick={() => router.post('/logout')} className="text-crimson-500">Sign out</button></div>
                 </div>
             </aside>
             {open && <div className="fixed inset-0 z-40 bg-black/60 md:hidden" onClick={() => setOpen(false)} />}
             <div className="min-w-0 flex-1">
                 <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-ink-700 bg-ink-950/90 px-4 backdrop-blur md:px-8">
                     <button className="md:hidden" onClick={() => setOpen(true)} aria-label="Menu"><svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
-                    <h1 className="font-display text-xl font-bold text-white">{title}</h1>
+                    <h1 className="font-display text-xl font-bold text-fg">{title}</h1>
                 </header>
                 <div className="p-4 md:p-8">
                     {flash.success && <div className="mb-5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">{flash.success}</div>}

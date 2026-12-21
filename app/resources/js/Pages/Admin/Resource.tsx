@@ -55,7 +55,7 @@ export default function Resource({ title, base, singular, columns, rows, fields,
             {open && (
                 <div className="fixed inset-0 z-50 flex justify-end bg-black/60" onClick={() => setOpen(false)}>
                     <form onSubmit={submit} onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-md space-y-4 overflow-y-auto border-l border-ink-600 bg-ink-900 p-6">
-                        <h2 className="font-display text-xl font-bold text-white">{editing ? 'Edit' : 'Add'} {singular}</h2>
+                        <h2 className="font-display text-xl font-bold text-fg">{editing ? 'Edit' : 'Add'} {singular}</h2>
                         {fields.map((f) => {
                             const locked = !!editing && lockedOnEdit.includes(f.name);
                             const err = form.errors[f.name];

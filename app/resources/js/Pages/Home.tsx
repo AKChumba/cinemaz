@@ -24,7 +24,7 @@ export default function Home({ nowShowing, comingSoon }: { nowShowing: M[]; comi
         <SiteLayout>
             <Head title="Now showing" />
             {hero && (
-                <section className="relative h-[78vh] max-h-[760px] min-h-[520px] overflow-hidden bg-ink-900" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+                <section className="theme-dark relative h-[78vh] max-h-[760px] min-h-[520px] overflow-hidden bg-ink-900" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
                     {featured.map((m, k) => (
                         <img key={m.id} src={sized(m.backdrop_url, 'w1280')} alt="" className={`absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-opacity duration-700 ${k === i ? 'opacity-100' : 'opacity-0'}`} />
                     ))}
@@ -38,7 +38,7 @@ export default function Home({ nowShowing, comingSoon }: { nowShowing: M[]; comi
                             <span>{hero.genre}</span>
                             <span className="text-zinc-600">|</span>
                             <span>{mins(hero.duration_min)}</span>
-                            {hero.score && (<><span className="text-zinc-600">|</span><span className="font-semibold text-white">★ {hero.score.toFixed(1)}</span></>)}
+                            {hero.score && (<><span className="text-zinc-600">|</span><span className="font-semibold text-fg">★ {hero.score.toFixed(1)}</span></>)}
                         </div>
                         <p className="mt-4 line-clamp-2 max-w-xl text-[15px] leading-relaxed text-zinc-300">{hero.tagline || hero.synopsis}</p>
                         <div className="mt-7 flex flex-wrap gap-3">
@@ -49,7 +49,7 @@ export default function Home({ nowShowing, comingSoon }: { nowShowing: M[]; comi
                     {featured.length > 1 && (
                         <div className="absolute bottom-14 right-8 hidden gap-2 sm:bottom-20 lg:flex">
                             {featured.map((m, k) => (
-                                <button key={m.id} onClick={() => setI(k)} aria-label={m.title} className={`h-[84px] w-14 overflow-hidden border-2 transition ${k === i ? 'border-white' : 'border-transparent opacity-60 hover:opacity-100'}`}>
+                                <button key={m.id} onClick={() => setI(k)} aria-label={m.title} className={`h-[84px] w-14 overflow-hidden border-2 transition ${k === i ? 'border-fg' : 'border-transparent opacity-60 hover:opacity-100'}`}>
                                     <Img src={m.poster_url} alt="" className="h-full w-full object-cover" />
                                 </button>
                             ))}
@@ -79,7 +79,7 @@ export default function Home({ nowShowing, comingSoon }: { nowShowing: M[]; comi
                             <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.18em] text-accent-400">
                                 {m.release_date ? new Date(m.release_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Soon'}
                             </p>
-                            <h3 className="mt-1 line-clamp-1 font-display text-base font-extrabold text-white group-hover:underline">{m.title}</h3>
+                            <h3 className="mt-1 line-clamp-1 font-display text-base font-extrabold text-fg group-hover:underline">{m.title}</h3>
                             <p className="text-xs text-zinc-500">{m.genre?.split(' / ')[0]}</p>
                         </Link>
                     ))}
@@ -93,7 +93,7 @@ export default function Home({ nowShowing, comingSoon }: { nowShowing: M[]; comi
                     ['QR tickets', 'Tickets land on your phone and by SMS. Scan at the door and walk in.'],
                 ].map(([t, d]) => (
                     <div key={t} className="bg-ink-950 px-4 py-8 sm:px-8">
-                        <h3 className="font-display text-lg font-extrabold uppercase text-white">{t}</h3>
+                        <h3 className="font-display text-lg font-extrabold uppercase text-fg">{t}</h3>
                         <p className="mt-2 text-sm leading-relaxed text-zinc-500">{d}</p>
                     </div>
                 ))}

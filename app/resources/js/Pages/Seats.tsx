@@ -59,7 +59,7 @@ export default function Seats({ showtime, map, maxSeats }: { showtime: ShowtimeD
             </div>
             <div className="safe-bottom fixed inset-x-0 bottom-14 z-30 border-t border-ink-600 bg-ink-950 px-4 pt-3 lg:hidden">
                 <div className="flex items-center justify-between gap-4">
-                    <div className="min-w-0"><p className="truncate text-xs text-zinc-400">{chosen.length ? chosen.map((s) => `${s.row}${s.number}`).join(', ') : 'Tap seats to select'}</p><p className="font-display text-xl font-black text-white">{kes(total)}</p></div>
+                    <div className="min-w-0"><p className="truncate text-xs text-zinc-400">{chosen.length ? chosen.map((s) => `${s.row}${s.number}`).join(', ') : 'Tap seats to select'}</p><p className="font-display text-xl font-black text-fg">{kes(total)}</p></div>
                     <button className="btn-primary shrink-0 !px-7" disabled={!selected.length || busy} onClick={go}>{busy ? 'Holding…' : 'Continue'}</button>
                 </div>
             </div>

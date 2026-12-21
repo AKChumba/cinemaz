@@ -66,13 +66,13 @@ export default function Checkout({ showtime, seats, subtotal, expiresAt, lockedP
                         <div className="mt-6 border border-ink-700 bg-ink-900 p-8">
                             <div className="mb-5 h-10 w-10 animate-spin rounded-full border-[3px] border-ink-600 border-t-white" />
                             <h2 className="font-display text-2xl font-extrabold">Check your phone</h2>
-                            <p className="mt-2 leading-relaxed text-zinc-400">We sent an M-Pesa prompt for <b className="text-white">{kes(total)}</b> to <b className="text-white">{phone}</b>. Enter your PIN to complete the purchase.</p>
+                            <p className="mt-2 leading-relaxed text-zinc-400">We sent an M-Pesa prompt for <b className="text-fg">{kes(total)}</b> to <b className="text-fg">{phone}</b>. Enter your PIN to complete the purchase.</p>
                             <p className="mt-5 text-xs text-zinc-500">Keep this page open. Your tickets appear automatically once payment is confirmed.</p>
                         </div>
                     ) : (
                         <div className="mt-6 space-y-7">
                             <div className={`flex items-center justify-between border px-4 py-3 text-sm ${left < 90 ? 'border-accent-600 text-accent-300' : 'border-ink-600 text-zinc-300'}`}>
-                                <span>Your seats are held for</span><span className="font-mono text-lg font-bold text-white">{mm}:{ss}</span>
+                                <span>Your seats are held for</span><span className="font-mono text-lg font-bold text-fg">{mm}:{ss}</span>
                             </div>
                             <div>
                                 <label className="label" htmlFor="phone">M-Pesa phone number</label>

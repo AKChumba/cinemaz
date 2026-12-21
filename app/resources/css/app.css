@@ -3,30 +3,49 @@
 @tailwind utilities;
 
 @layer base {
-    html { background: #0a0a0b; color-scheme: dark; }
+    /* dark is the default; .theme-dark keeps photo sections dark inside the light theme */
+    :root, .theme-dark {
+        --fg: 255 255 255;
+        --ink-950: 10 10 11; --ink-900: 17 17 19; --ink-800: 24 24 27; --ink-700: 35 35 39; --ink-600: 47 47 53; --ink-500: 69 69 77;
+        --zinc-100: 244 244 245; --zinc-200: 228 228 231; --zinc-300: 212 212 216; --zinc-400: 161 161 170; --zinc-500: 113 113 122; --zinc-600: 82 82 91;
+        --accent-300: 255 138 144; --accent-400: 242 84 94;
+    }
+    html.light {
+        --fg: 22 22 26;
+        --ink-950: 255 255 255; --ink-900: 247 247 248; --ink-800: 239 239 241; --ink-700: 226 226 230; --ink-600: 209 209 214; --ink-500: 161 161 170;
+        --zinc-100: 24 24 27; --zinc-200: 39 39 42; --zinc-300: 63 63 70; --zinc-400: 82 82 91; --zinc-500: 107 107 115; --zinc-600: 138 138 146;
+        --accent-300: 176 16 26; --accent-400: 196 22 31;
+    }
+    html { background: rgb(var(--ink-950)); color-scheme: dark; }
+    html.light { color-scheme: light; }
+    html.light .theme-dark { color-scheme: dark; }
+    html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857; }
+    html.light .text-sky-300 { color: #0369a1; }
+    html.light .text-vip { color: #8a6212; }
+    html.light .text-vip.hover\:text-ink-950:hover { color: #fff; }
     body { @apply bg-ink-950 font-sans text-zinc-300 antialiased; }
-    h1, h2, h3, h4 { @apply font-display tracking-tight text-white; }
+    h1, h2, h3, h4 { @apply font-display tracking-tight text-fg; }
     ::selection { background: #e5242f88; }
-    input, select, textarea { @apply !rounded-sm !border-ink-600 !bg-ink-800 !text-zinc-100 placeholder:text-zinc-500 focus:!border-white focus:!ring-0; }
+    input, select, textarea { @apply !rounded-sm !border-ink-600 !bg-ink-800 !text-zinc-100 placeholder:text-zinc-500 focus:!border-fg focus:!ring-0; }
     input[type='checkbox'] { @apply !rounded-sm !text-accent-500; }
-    :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    :focus-visible { outline: 2px solid rgb(var(--fg)); outline-offset: 2px; }
 }
 
 @layer components {
     .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-[13px] font-bold uppercase tracking-wider transition disabled:cursor-not-allowed disabled:opacity-40; }
     .btn-primary { @apply btn bg-accent-500 text-white hover:bg-accent-400; }
-    .btn-ghost { @apply btn border border-zinc-500 text-white hover:border-white hover:bg-white/5; }
+    .btn-ghost { @apply btn border border-zinc-500 text-fg hover:border-fg hover:bg-fg/5; }
     .btn-danger { @apply btn bg-accent-600 text-white hover:bg-accent-500; }
     .card { @apply rounded-sm border border-ink-700 bg-ink-900; }
     .label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500; }
     .chip { @apply inline-flex items-center rounded-sm border border-ink-600 px-2 py-0.5 text-[11px] font-medium text-zinc-300; }
     .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.22em] text-accent-400; }
-    .cert { @apply inline-flex h-[22px] min-w-[22px] items-center justify-center border border-zinc-400 px-1.5 text-[11px] font-bold leading-none text-white; }
-    .section-title { @apply font-display text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl; }
+    .cert { @apply inline-flex h-[22px] min-w-[22px] items-center justify-center border border-zinc-400 px-1.5 text-[11px] font-bold leading-none text-fg; }
+    .section-title { @apply font-display text-2xl font-extrabold uppercase tracking-tight text-fg sm:text-3xl; }
 }
 
 /* seat map */
 .seat { @apply relative h-[26px] w-[26px] rounded-t-[5px] rounded-b-[2px] text-[10px] font-semibold transition-colors sm:h-[30px] sm:w-[30px]; }
-.screen-curve { height: 28px; border-top: 3px solid #fff; border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: .85; }
+.screen-curve { height: 28px; border-top: 3px solid rgb(var(--fg)); border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: .85; }
 .safe-bottom { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
 .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }

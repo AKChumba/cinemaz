@@ -8,7 +8,7 @@ export function BarChart({ data, height = 180 }: { data: { label: string; value:
                 {data.map((d) => (
                     <div key={d.label} className="group relative flex h-full flex-1 flex-col justify-end">
                         <div className="w-full bg-accent-500 transition group-hover:bg-accent-400" style={{ height: `${(d.value / max) * 100}%`, minHeight: d.value ? 3 : 1 }} />
-                        <div className="pointer-events-none absolute -top-9 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-white group-hover:block">{d.label}: {kes(d.value)}</div>
+                        <div className="pointer-events-none absolute -top-9 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-fg group-hover:block">{d.label}: {kes(d.value)}</div>
                     </div>
                 ))}
             </div>
@@ -24,7 +24,7 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
     return (
         <div className="border-l-2 border-ink-600 py-1 pl-4">
             <p className="label !mb-1">{label}</p>
-            <p className="font-display text-3xl font-black text-white">{value}</p>
+            <p className="font-display text-3xl font-black text-fg">{value}</p>
             {hint && <p className="mt-1 text-xs text-zinc-500">{hint}</p>}
         </div>
     );

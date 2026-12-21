@@ -40,12 +40,12 @@ export default function CounterSale({ showtime, map, maxSeats }: { showtime: Sho
     return (
         <AdminLayout title="Counter sale">
             <Head title="Counter sale" />
-            <div className="mb-5 flex items-center justify-between"><div><h2 className="font-display text-xl font-bold text-white">{showtime.movie.title}</h2><p className="text-sm text-zinc-400">{showtime.starts_at} · {showtime.time} · {showtime.hall}</p></div><Link href="/admin/counter" className="btn-ghost">← Showings</Link></div>
+            <div className="mb-5 flex items-center justify-between"><div><h2 className="font-display text-xl font-bold text-fg">{showtime.movie.title}</h2><p className="text-sm text-zinc-400">{showtime.starts_at} · {showtime.time} · {showtime.hall}</p></div><Link href="/admin/counter" className="btn-ghost">← Showings</Link></div>
             <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
                 <div className="card p-4"><SeatMap seats={data.seats} cols={data.cols} selected={selected} onToggle={toggle} /></div>
                 <div className="card h-fit space-y-4 p-5">
                     {waiting ? (
-                        <div className="py-6 text-center"><div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-ink-600 border-t-accent-500" /><p className="font-semibold text-white">Waiting for customer to enter M-Pesa PIN…</p><p className="mt-1 text-xs text-zinc-500">Ref {waiting}</p></div>
+                        <div className="py-6 text-center"><div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-ink-600 border-t-accent-500" /><p className="font-semibold text-fg">Waiting for customer to enter M-Pesa PIN…</p><p className="mt-1 text-xs text-zinc-500">Ref {waiting}</p></div>
                     ) : (
                         <>
                             <div><p className="label">Seats</p><p className="text-sm text-zinc-200">{chosen.length ? chosen.map((s) => `${s.row}${s.number}`).join(', ') : 'Select seats on the map'}</p></div>

@@ -27,7 +27,7 @@ export default function LocationPicker({ className = '' }: { className?: string 
 
     return (
         <div ref={box} className={`relative ${className}`}>
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 border border-ink-600 px-3 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-white hover:border-zinc-400">
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 border border-ink-600 px-3 py-2 text-[12px] font-bold uppercase tracking-[0.14em] text-fg hover:border-zinc-400">
                 <svg viewBox="0 0 24 24" className="h-4 w-4 text-accent-400" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
                 {label}
                 <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3"><path d="M6 9l6 6 6-6" /></svg>
@@ -38,7 +38,7 @@ export default function LocationPicker({ className = '' }: { className?: string 
                     <ul className="space-y-1">
                         {locations.map((l) => (
                             <li key={l.id}>
-                                <label className="flex cursor-pointer items-center gap-3 px-1 py-2 text-sm text-white hover:bg-ink-800">
+                                <label className="flex cursor-pointer items-center gap-3 px-1 py-2 text-sm text-fg hover:bg-ink-800">
                                     <input type="checkbox" checked={picked.includes(l.id)} onChange={() => toggle(l.id)} className="h-4 w-4 accent-[#e5242f]" />
                                     <span>{l.name}{l.city && l.city !== l.name && <span className="text-zinc-500"> · {l.city}</span>}</span>
                                 </label>

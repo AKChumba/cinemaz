@@ -11,7 +11,7 @@ export default function Counter({ showtimes }: { showtimes: { id: number; movie:
                 {showtimes.map((s) => (
                     <Link key={s.id} href={`/admin/counter/${s.id}`} className="card flex gap-3 p-3 transition hover:border-accent-500">
                         <img src={s.poster || ''} alt="" className="h-20 w-14 rounded object-cover" />
-                        <div className="min-w-0 flex-1"><h3 className="truncate font-semibold text-white">{s.movie}</h3><p className="text-sm text-zinc-400">{s.when}</p><p className="text-xs text-zinc-500">{s.hall}</p>
+                        <div className="min-w-0 flex-1"><h3 className="truncate font-semibold text-fg">{s.movie}</h3><p className="text-sm text-zinc-400">{s.when}</p><p className="text-xs text-zinc-500">{s.hall}</p>
                             <p className="mt-1 text-xs"><span className="text-accent-400">{kes(s.price)}</span> · <span className={s.left < 10 ? 'text-crimson-500' : 'text-zinc-400'}>{s.left} left</span></p></div>
                     </Link>
                 ))}

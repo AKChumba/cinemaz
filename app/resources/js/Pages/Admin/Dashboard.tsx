@@ -23,11 +23,11 @@ export default function Dashboard({ kpi, daily, upcoming }: Props) {
             </div>
             <div className="mt-6 grid gap-6 xl:grid-cols-[2fr_1fr]">
                 <section className="card p-5">
-                    <h2 className="mb-4 font-display text-lg font-bold text-white">Daily sales · last 14 days</h2>
+                    <h2 className="mb-4 font-display text-lg font-bold text-fg">Daily sales · last 14 days</h2>
                     <BarChart data={daily.map((d) => ({ label: d.date.slice(5), value: d.revenue }))} />
                 </section>
                 <section className="card p-5">
-                    <h2 className="mb-4 font-display text-lg font-bold text-white">Upcoming occupancy</h2>
+                    <h2 className="mb-4 font-display text-lg font-bold text-fg">Upcoming occupancy</h2>
                     <ul className="space-y-4">
                         {upcoming.map((u) => (
                             <li key={u.id}><div className="mb-1 flex justify-between text-sm"><span className="truncate pr-2 text-zinc-200">{u.movie}</span><span className="shrink-0 text-zinc-400">{u.pct}%</span></div>
